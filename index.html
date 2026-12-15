@@ -1287,18 +1287,31 @@ async function aiCall(text,images,json){const SYS=SYSF();if(!AIC.key)throw new E
   try{if(prov==='claude'){const content=[...(images||[]).map(b=>({type:'image',source:{type:'base64',media_type:'image/jpeg',data:b}})),{type:'text',text}];
       const r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',signal:ctl.signal,headers:{'content-type':'application/json','x-api-key':AIC.key,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},body:JSON.stringify({model,max_tokens:2000,system:SYS,messages:[{role:'user',content}]})});
       const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(apiErr(r.status,j.error&&j.error.message));return(j.content||[]).map(x=>x.text||'').join('').trim()}
-    const go=async m=>{const r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(m)}:generateContent`,{method:'POST',signal:ctl.signal,headers:{'content-type':'application/json','x-goog-api-key':AIC.key},
-      body:JSON.stringify({systemInstruction:{parts:[{text:SYS}]},contents:[{role:'user',parts:[...(images||[]).map(b=>({inline_data:{mime_type:'image/jpeg',data:b}})),{text}]}],generationConfig:Object.assign({temperature:json?.2:.4,maxOutputTokens:json?4096:2048},json?{responseMimeType:'application/json'}:{})})});
-      const j=await r.json().catch(()=>({}));return{r,j}};
-    let {r,j}=await go(model);
-    if(r.status===404||(r.status===400&&/model/i.test(JSON.stringify(j)))){const alt=await pickGemini();if(alt&&alt!==model){({r,j}=await go(alt));if(r.ok){AIC.model=alt;saveAI()}}}
+    const body={systemInstruction:{parts:[{text:SYS}]},contents:[{role:'user',parts:[...(images||[]).map(b=>({inline_data:{mime_type:'image/jpeg',data:b}})),{text}]}],generationConfig:Object.assign({temperature:json?.2:.4,maxOutputTokens:json?4096:2048},json?{responseMimeType:'application/json'}:{})};
+    const {r,j}=await gemRun(body,ctl.signal);
     if(!r.ok)throw new Error(apiErr(r.status,j.error&&j.error.message));
     const c=(j.candidates||[])[0];const out=c&&c.content&&(c.content.parts||[]).map(p=>p.text||'').join('').trim();if(!out)throw new Error("AI javob bermadi"+(c&&c.finishReason?' ('+c.finishReason+')':'')+". Qayta urinib ko'ring.");return out}
   catch(e){if(e.name==='AbortError')throw new Error("Javob kutish vaqti tugadi. Internetni tekshirib, qayta urinib ko'ring.");if(e instanceof TypeError)throw new Error("AI serveriga ulanib bo'lmadi. Internetni tekshiring.");throw e}
   finally{clearTimeout(to)}}
-async function pickGemini(){try{const r=await fetch('https://generativelanguage.googleapis.com/v1beta/models?pageSize=200',{headers:{'x-goog-api-key':AIC.key}});const j=await r.json();
-  const l=(j.models||[]).filter(m=>(m.supportedGenerationMethods||[]).includes('generateContent')).map(m=>m.name.replace('models/','')).filter(n=>/^gemini-[\d.]+-flash$/.test(n)||/^gemini-.*flash/.test(n)&&!/(tts|image|lite|live|audio|exp|preview)/.test(n));
-  l.sort((a,b)=>parseFloat(b.split('-')[1])-parseFloat(a.split('-')[1]));return l[0]}catch(e){return null}}
+/* Gemini: band bo'lsa qayta urinish va boshqa modelga o'tish */
+const GEM_FB=['gemini-3.8-flash','gemini-3.7-flash','gemini-3.6-flash','gemini-3.5-flash','gemini-2.5-flash','gemini-3.5-flash-lite','gemini-3.1-flash-lite','gemini-2.5-flash-lite'];
+let GEM_TMP={m:'',t:0};
+async function listGemini(){try{const r=await fetch('https://generativelanguage.googleapis.com/v1beta/models?pageSize=200',{headers:{'x-goog-api-key':AIC.key}});if(!r.ok)return null;const j=await r.json();
+  return(j.models||[]).filter(m=>(m.supportedGenerationMethods||[]).includes('generateContent')).map(m=>m.name.replace('models/','')).filter(n=>/^gemini-[\d.]+-flash(-lite)?$/.test(n))}catch(e){return null}}
+async function gemRun(body,signal){
+  const set=(AIC.model||'').trim()||DEF_MODEL.gemini;const first=GEM_TMP.m&&Date.now()-GEM_TMP.t<15*60e3?GEM_TMP.m:set;
+  const post=m=>fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(m)}:generateContent`,{method:'POST',signal,headers:{'content-type':'application/json','x-goog-api-key':AIC.key},body:JSON.stringify(body)}).then(async r=>({r,j:await r.json().catch(()=>({}))}));
+  const busy=x=>x.r.status>=500||x.r.status===429;const gone=x=>x.r.status===404||(x.r.status===400&&/model/i.test(JSON.stringify(x.j)));
+  let x=await post(first);
+  if(busy(x)){await new Promise(z=>setTimeout(z,1500));x=await post(first)}
+  if(x.r.ok||!(busy(x)||gone(x)))return x;
+  const goneFirst=gone(x),avail=await listGemini();
+  let c=GEM_FB.concat((avail||[]).sort((a,b)=>parseFloat(b.split('-')[1])-parseFloat(a.split('-')[1]))).filter((m,i,a)=>a.indexOf(m)===i&&m!==first);
+  if(avail&&avail.length)c=c.filter(m=>avail.includes(m));
+  for(const m of c.slice(0,5)){const y=await post(m);
+    if(y.r.ok){if(goneFirst&&first===set){AIC.model=m;saveAI()}else GEM_TMP={m,t:Date.now()};return y}
+    if(y.r.status===401||y.r.status===403)return y;if(busy(y))x=y}
+  return x}
 function apiErr(s,m){if(s===400&&/key/i.test(m||''))return"API kalit noto'g'ri. Sozlamalardan tekshiring.";if(s===401||s===403)return"API kalit noto'g'ri yoki ruxsat yo'q. Sozlamalardan tekshiring.";if(s===429)return"So'rovlar limiti tugadi. Birozdan keyin qayta urinib ko'ring.";if(s>=500)return"AI serverida vaqtinchalik nosozlik. Keyinroq urinib ko'ring.";return'Xato '+s+(m?': '+m:'')}
 function md(t){let h=esc(t);h=h.replace(/^#{1,4}\s*(.+)$/gm,'<h4>$1</h4>').replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/(^|\s)\*(?!\s)(.+?)\*(?=\s|$|[.,!?])/g,'$1<i>$2</i>');
   h=h.replace(/^(?:\s*[-*•]\s+.+\n?)+/gm,m=>'<ul>'+m.trim().split(/\n/).map(l=>'<li>'+l.replace(/^\s*[-*•]\s+/,'')+'</li>').join('')+'</ul>');
@@ -1659,10 +1672,9 @@ async function aiParse(parts,images,audio){const text=aiSchemaPrompt(parts);
   if(audio&&AIC.provider==='claude')throw new Error("Ovozli kiritish uchun Google Gemini kerak (Sozlamalarda tanlang)");
   let out;if(audio){out=await aiCallAudio(text,audio)}else out=await aiCall(text,images||[],true);
   const j=parseJSON(out);aiq.heard=j.heard||'';return{items:(j.items||[]).map(normItem).filter(Boolean),unclear:j.unclear||''}}
-async function aiCallAudio(text,wavB64){const model=(AIC.model||'').trim()||DEF_MODEL.gemini;
-  const r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`,{method:'POST',headers:{'content-type':'application/json','x-goog-api-key':AIC.key},
-    body:JSON.stringify({contents:[{role:'user',parts:[{inline_data:{mime_type:'audio/wav',data:wavB64}},{text:text+'\nAudio o\'zbek yoki rus tilida bo\'lishi mumkin. JSON ichiga "heard" maydonida eshitgan matnni ham yoz.'}]}],generationConfig:{temperature:.2,responseMimeType:'application/json'}})});
-  const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(apiErr(r.status,j.error&&j.error.message));const c=(j.candidates||[])[0];return c&&c.content&&(c.content.parts||[]).map(p=>p.text||'').join('')}
+async function aiCallAudio(text,wavB64){
+  const body={contents:[{role:'user',parts:[{inline_data:{mime_type:'audio/wav',data:wavB64}},{text:text+'\nAudio o\'zbek yoki rus tilida bo\'lishi mumkin. JSON ichiga "heard" maydonida eshitgan matnni ham yoz.'}]}],generationConfig:{temperature:.2,responseMimeType:'application/json'}};
+  const {r,j}=await gemRun(body);if(!r.ok)throw new Error(apiErr(r.status,j.error&&j.error.message));const c=(j.candidates||[])[0];return c&&c.content&&(c.content.parts||[]).map(p=>p.text||'').join('')}
 /* --- WAV yozish --- */
 let recCtx=null,recSrc=null,recNode=null,recStream=null,recBufs=[],recRate=44100,recTimer=null;
 async function recStart(){if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)throw new Error("Bu qurilmada mikrofon ishlamaydi");
