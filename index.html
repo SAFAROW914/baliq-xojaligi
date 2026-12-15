@@ -362,6 +362,17 @@ html{transition:background-color .35s}
 @keyframes rp{50%{opacity:.3}}
 .photos.sm{grid-template-columns:repeat(6,minmax(0,1fr));margin-bottom:8px}
 
+/* Foydalanuvchilar */
+.mrow{display:flex;align-items:center;gap:12px;padding:11px 0;border-top:1px solid var(--line)}.mrow:first-child{border-top:0}
+.mrow .m{flex:1;min-width:0}.mrow .mn{font-weight:650;display:flex;flex-wrap:wrap;align-items:center;gap:6px}.mrow .s{font-size:12.5px;color:var(--hint);margin-top:2px}
+.mrow.off{opacity:.62}.mrow .btn{flex:none}
+.mav{width:42px;height:42px;border-radius:50%;flex:none;display:grid;place-items:center;font-weight:700;font-size:17px;color:#fff;background:linear-gradient(135deg,#2563eb,#14a3b5);position:relative}
+.mav.live:after{content:'';position:absolute;right:0;bottom:0;width:12px;height:12px;border-radius:50%;background:#22c55e;border:2px solid var(--card)}
+.mb{font-size:10.5px;font-weight:700;padding:2px 7px;border-radius:99px;background:color-mix(in srgb,var(--aqua) 15%,transparent);color:var(--aqua)}
+.mb.ow{background:#f59e0b22;color:#b45309}.mb.bl{background:#ef444422;color:#dc2626}
+.invbox{margin-top:12px;padding:12px;border-radius:14px;background:color-mix(in srgb,var(--aqua) 8%,transparent)}
+.invl{font-family:ui-monospace,monospace;font-size:12.5px;word-break:break-all;padding:9px 10px;border-radius:10px;background:var(--card);border:1px dashed var(--line);cursor:pointer}
+
 </style>
 </head>
 <body>
@@ -575,6 +586,8 @@ Object.assign(RU,{
 "PIN-kodni kiriting":"Введите PIN-код","Yangi PIN-kod (# raqam)":"Новый PIN-код (# цифры)","PIN-kodni takrorlang":"Повторите PIN-код","O'chirish uchun joriy PIN":"Текущий PIN для отключения","Unutdim":"Забыл","Bekor":"Отмена","Noto'g'ri PIN":"Неверный PIN","PIN mos kelmadi, qaytadan":"PIN не совпал, ещё раз","PIN-kod o'rnatildi":"PIN-код установлен","PIN-kod o'chirildi":"PIN-код отключён","PIN o'chiriladi va profilni qayta kiritasiz. Ma'lumotlar saqlanib qoladi. Tasdiqlash uchun yana bosing.":"PIN будет сброшен, а профиль нужно будет ввести заново. Данные сохранятся. Нажмите ещё раз для подтверждения."
 });
 
+Object.assign(RU,{"Foydalanuvchilar":"Пользователи","qo'shish va chiqarish":"добавить и удалить","umumiy baza ulanmagan":"общая база не подключена","Ro'yxat":"Список","# kishi":"# чел.","Ilovadagi foydalanuvchilar":"Пользователи приложения","Umumiy bazaga ulangan har bir kishi shu yerda ko'rinadi. Chiqarilgan foydalanuvchi ma'lumotlarni ko'ra olmaydi, uning telefonidagi nusxa ham o'chadi. Umumiy bazadagi ma'lumotlar esa joyida qoladi.":"Здесь видны все, кто подключён к общей базе. Удалённый пользователь больше не видит данные, копия на его телефоне стирается. Данные в общей базе остаются на месте.","Yangi foydalanuvchi qo'shish":"Добавить пользователя","Chiqarilganlar":"Удалённые","Chiqarish":"Удалить","Qaytarish":"Вернуть","Siz":"Вы","Ega":"Владелец","Chiqarilgan":"Удалён","hali kirmagan":"ещё не заходил","hozir faol":"сейчас в сети","bugun":"сегодня","kecha":"вчера","# ta qurilma":"устройств: #","Ismi noma'lum":"Имя неизвестно","Yuklanmoqda…":"Загрузка…","Hali hech kim yo'q":"Пока никого нет","Qayta urinish":"Повторить","Rostdanmi? Yana bosing":"Точно? Нажмите ещё раз","# ro'yxatdan chiqarildi":"# удалён из списка","Foydalanuvchi":"Пользователь","Qaytarildi":"Возвращён","Nusxalash":"Копировать","Kod bilan ulash":"Подключить по коду","Umumiy baza ulanmagan":"Общая база не подключена","Foydalanuvchilarni boshqarish uchun avval Sozlamalarda umumiy bazaga ulaning.":"Чтобы управлять пользователями, сначала подключите общую базу в Настройках.","Siz xo'jalik ro'yxatidan chiqarildingiz. Ma'lumotlarni ko'rish uchun rahbarga murojaat qiling.":"Вас удалили из списка хозяйства. Чтобы видеть данные, обратитесь к руководителю.","Baliq xo'jaligi ilovasiga taklif. Havolani bosing va botda Start tugmasini bosing:":"Приглашение в приложение «Рыбное хозяйство». Откройте ссылку и нажмите Start в боте:","Havola bir kishi uchun, # soat amal qiladi.":"Ссылка для одного человека, действует # ч.","Havolani yangi foydalanuvchiga yuboring. U havolani ochib, botda Start va «Ilovaga kirish» tugmasini bosadi — ilova o'zi ulanadi.":"Отправьте ссылку новому пользователю. Он откроет её, нажмёт в боте Start и «Войти в приложение» — приложение подключится само.","Bot ulanmagan":"Бот не подключён","O'zingizni chiqara olmaysiz":"Нельзя удалить самого себя","Xo'jalik egasini chiqarib bo'lmaydi":"Нельзя удалить владельца хозяйства"});
+
 /* ================= ASOSLAR ================= */
 const SPECIES=["Karp","Do'ngpeshona","Amur","Pyostri"];
 const SPC={"Karp":"#e39b1b","Do'ngpeshona":"#5b7fd6","Amur":"#2f9e5f","Pyostri":"#b2569b"};
@@ -665,7 +678,7 @@ copy:'<rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 
  palette:'<circle cx="13.5" cy="6.5" r="1.5"/><circle cx="17.5" cy="10.5" r="1.5"/><circle cx="8.5" cy="7.5" r="1.5"/><circle cx="6.5" cy="12.5" r="1.5"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.93 0 1.65-.75 1.65-1.69 0-.44-.18-.84-.44-1.13-.29-.29-.44-.65-.44-1.13a1.64 1.64 0 0 1 1.67-1.67h2c3.05 0 5.56-2.5 5.56-5.56C22 6 17.5 2 12 2z"/>'
 };
 const ic=(n,s=22,w=2)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round">${P[n]||''}</svg>`;
-const COL={equip:'#0f766e',stock:'#9a6b1f',orders:'#c026d3',reports:'#475569',analytics:'#0e7490',trash:'#64748b',weather:'#0284c7',cycles:'#7c3aed',ponds:'#14a3b5',fish:'#e39b1b',feed:'#a8722a',water:'#2f74e0',check:'#7b55d6',sick:'#d8392f',prices:'#d14a8a',sales:'#169b5c',clients:'#0e8a9e',debts:'#e8682a',expenses:'#c2410c',staff:'#4f5bd5',tasks:'#2563eb',profit:'#0f9b84',settings:'#6b8290',alert:'#e8682a',ai:'#8b5cf6'};
+const COL={members:'#2563eb',equip:'#0f766e',stock:'#9a6b1f',orders:'#c026d3',reports:'#475569',analytics:'#0e7490',trash:'#64748b',weather:'#0284c7',cycles:'#7c3aed',ponds:'#14a3b5',fish:'#e39b1b',feed:'#a8722a',water:'#2f74e0',check:'#7b55d6',sick:'#d8392f',prices:'#d14a8a',sales:'#169b5c',clients:'#0e8a9e',debts:'#e8682a',expenses:'#c2410c',staff:'#4f5bd5',tasks:'#2563eb',profit:'#0f9b84',settings:'#6b8290',alert:'#e8682a',ai:'#8b5cf6'};
 const tag=(n,c,s)=>`<span class="tag" style="--c:${c||COL[n]||'#6b8290'}">${ic(n,s||19)}</span>`;
 const FISH='<svg width="34" height="34" viewBox="0 0 24 24" fill="currentColor"><path d="M6.5 12c.94-3.46 4.94-6 8.5-6 3.56 0 6.06 2.54 7 6-.94 3.47-3.44 6-7 6s-7.56-2.53-8.5-6Z"/><path d="M7 10.67C7 8 5.58 5.97 2.73 5.5c-1 1.5-1 5 .23 6.5-1.24 1.5-1.24 5-.23 6.5C5.58 18.03 7 16 7 13.33"/><circle cx="17.6" cy="10.8" r="1" fill="#fff"/></svg>';
 
@@ -927,8 +940,8 @@ const WAVES=`<div class="wv"><svg class="w1" viewBox="0 0 800 72" preserveAspect
 const pill=(t,c)=>`<span class="pill" style="--c:${c}">${esc(t)}</span>`;
 
 /* ================= BOSH SAHIFA ================= */
-const TIC={stock:'box',orders:'order',reports:'report',equip:'gear',analytics:'analytics',trash:'trash',weather:'weather',ai:'mic',assist:'ai'};
-const FIN_TILES=['sales','orders','clients','debts','prices','expenses','profit','analytics','reports','staff'];
+const TIC={stock:'box',orders:'order',reports:'report',equip:'gear',analytics:'analytics',trash:'trash',weather:'weather',ai:'mic',assist:'ai',members:'staff'};
+const FIN_TILES=['members','sales','orders','clients','debts','prices','expenses','profit','analytics','reports','staff'];
 const GROUPS=[
  ["Ishlab chiqarish",[
   ['ponds',"Ko'llar",()=>[db.ponds.length+" ta",fmt(farmTotals().alive)+' dona baliq']],
@@ -956,6 +969,7 @@ const GROUPS=[
   ['tasks',"Vazifalar",()=>{const t=tasksToday();const n=t.filter(x=>!taskDone(x.t,x.d)).length;return[n?n+' ta':'Bo\'sh',"bugun bajarish kerak"]}],
   ['ai',"AI bilan kiritish",()=>['Ovoz · matn',"chek rasmidan ham"]]]],
  ["Tizim",[
+  ['members',"Foydalanuvchilar",()=>SYNC.url?[MEMB?MEMB.filter(m=>!m.blocked).length+' kishi':"Ro'yxat","qo'shish va chiqarish"]:['—',"umumiy baza ulanmagan"]],
   ['settings',"Sozlamalar",()=>[SYNC.url?'Umumiy baza':AIC.key?'AI ulangan':'Sozlash',SYNC.url?syncLabel():"baza, bot, AI, PIN"]],
   ['trash',"Savat",()=>[db.trash.length+' ta',"o'chirilganlar, 30 kun"]]]]
 ];
@@ -1483,7 +1497,7 @@ function syncCard(){if(!SYNC.url)return`<div class="card"><h2>${ic('cloud',16)} 
   const code=encCode(SYNC.url,SYNC.key);
   return`<div class="card"><div class="ch"><h2>${ic('cloud',16)} Umumiy baza</h2>${pill(syncSt==='ok'?'ulangan':syncSt==='busy'?'sinxronlanmoqda':syncSt==='err'||syncSt==='off-net'?'aloqa yo\'q':'ulangan',syncSt==='err'||syncSt==='off-net'?'#e8682a':'#169b5c')}</div>
    <p class="s" style="margin:0 0 10px">${esc(syncLabel())}${syncAt?' · '+pad(new Date(syncAt).getHours())+':'+pad(new Date(syncAt).getMinutes()):''}${syncErr?' · '+esc(syncErr):''}</p>
-   <div class="acts" style="margin:0 0 12px"><button class="btn sm" onclick="syncNow().then(()=>{render(true);toast(syncLabel())})">${ic('restore',16)} <span>Hozir sinxronlash</span></button><button class="btn sm ghost" onclick="$('#invite').hidden=!$('#invite').hidden">${ic('share',16)} <span>Rahbarni ulash</span></button></div>
+   <div class="acts" style="margin:0 0 12px"><button class="btn sm" onclick="syncNow().then(()=>{render(true);toast(syncLabel())})">${ic('restore',16)} <span>Hozir sinxronlash</span></button><button class="btn sm ghost" onclick="go('members')">${ic('staff',16)} <span>Foydalanuvchilar</span></button><button class="btn sm ghost" onclick="$('#invite').hidden=!$('#invite').hidden">${ic('share',16)} <span>Kod bilan ulash</span></button></div>
    <div id="invite" hidden><p class="s">Bu kodni faqat ishonchli rahbarlarga yuboring — kod bor odam barcha ma'lumotni ko'radi.</p><textarea rows="3" readonly onclick="this.select()" translate="no">${esc(code)}</textarea><div class="acts" style="margin:8px 0 0"><button class="btn sm" onclick='copyTxt(${js(code)})'>Kodni ko'chirish</button><button class="btn sm ghost" onclick='shareJoin(${js(code)})'>Telegram orqali yuborish</button></div></div>
    <button class="btn sm dl" style="margin-top:6px" onclick="doLeave(this)">Umumiy bazadan uzish</button></div>`}
 function remCard(){const r=CFG().rem||{};const hr=(k,def,opts)=>opts.map(h=>`<button class="chip ${(r[k]!=null?+r[k]:def)===h?'on':''}" onclick="setRem('${k}',${h})">${pad(h)}:00</button>`).join('');
@@ -1517,10 +1531,10 @@ const SYNCED=COLLS.filter(c=>c!=='trash'||true);
 function saveSyncState(){try{localStorage.setItem('baliq_snap',JSON.stringify(SNAP));localStorage.setItem('baliq_last',String(LAST));localStorage.setItem('baliq_sync',JSON.stringify(SYNC))}catch(e){}}
 const encCode=(url,key)=>btoa(unescape(encodeURIComponent(JSON.stringify({u:url,k:key})))).replace(/=+$/,'');
 function decCode(c){try{c=String(c).trim().replace(/^.*#join=/,'').split('&')[0];const o=JSON.parse(decodeURIComponent(escape(atob(c))));if(o.u&&o.k)return{url:o.u,key:o.k}}catch(e){}return null}
-async function api(action,body,extra){if(!SYNC.url)throw new Error('NOSYNC');const q=new URLSearchParams(Object.assign({a:action,k:SYNC.key},extra||{}));
+async function api(action,body,extra){if(!SYNC.url)throw new Error('NOSYNC');const mi=meInfo();const q=new URLSearchParams(Object.assign({a:action,k:SYNC.key,d:mi.dev,t:String(mi.tg||''),n:mi.name||'',r:mi.role||'',l:mi.lang||''},extra||{}));
   const ctl=new AbortController();const to=setTimeout(()=>ctl.abort(),45000);
   try{const r=await fetch(SYNC.url+(SYNC.url.includes('?')?'&':'?')+q,{method:body?'POST':'GET',body:body?JSON.stringify(body):undefined,headers:body?{'Content-Type':'text/plain;charset=utf-8'}:undefined,redirect:'follow',signal:ctl.signal});
-    const t=await r.text();let j;try{j=JSON.parse(t)}catch(e){throw new Error("Server javobi noto'g'ri")}if(!j.ok)throw new Error(j.error==='KEY'?"Xo'jalik kodi noto'g'ri":(j.error||'Server xatosi'));return j}
+    const t=await r.text();let j;try{j=JSON.parse(t)}catch(e){throw new Error("Server javobi noto'g'ri")}if(!j.ok&&j.error==='BLOCKED'){kickedOut();throw new Error('BLOCKED')}if(!j.ok)throw new Error(j.error==='KEY'?"Xo'jalik kodi noto'g'ri":(j.error||'Server xatosi'));return j}
   finally{clearTimeout(to)}}
 const meInfo=()=>{const u=TG&&TG.initDataUnsafe&&TG.initDataUnsafe.user;return{tg:u?u.id:'',name:ME?ME.name:'',role:ME?ME.role:'',lang:LANG,dev:deviceId()}};
 function deviceId(){let d='';try{d=localStorage.getItem('baliq_dev');if(!d){d=uid();localStorage.setItem('baliq_dev',d)}}catch(e){}return d}
@@ -1545,7 +1559,7 @@ async function syncNow(){if(!SYNC.url||!SYNC.key)return;if(syncing){syncAgain=tr
     const j=await api('pull',null,{since:String(LAST)});const n=applyRemote(j.recs||[]);LAST=j.now||LAST;saveSyncState();
     if(n){dirty();persistLocal();if(cur().v==='form'||cur().v==='welcome'||document.querySelector('.recording'))pendingRender=true;else render(true)}
     syncAt=Date.now();syncErr='';setSync('ok')}
-  catch(e){syncErr=e.message==='NOSYNC'?'':e.message;setSync(navigator.onLine===false?'off-net':'err')}
+  catch(e){if(e.message==='BLOCKED'){syncing=false;setSync('off');return}syncErr=e.message==='NOSYNC'?'':e.message;setSync(navigator.onLine===false?'off-net':'err')}
   finally{syncing=false;if(syncAgain){syncAgain=false;setTimeout(syncNow,300)}}}
 function setSync(s){syncSt=s;const el=$('#syncdot');if(el){el.className='sdot '+s;el.title=syncLabel()}}
 const syncLabel=()=>({off:"Umumiy baza ulanmagan",wait:'Kutilmoqda…',busy:'Sinxronlanmoqda…',ok:'Hammasi saqlangan',err:'Server bilan aloqa yo\'q — keyinroq yuboriladi','off-net':"Internet yo'q — keyinroq yuboriladi"}[syncSt]||'');
@@ -1559,6 +1573,10 @@ async function connectFarm(url,key,create){const old=Object.assign({},SYNC);SYNC
     if(!create&&pristine()&&j.count>0){db.ponds=[];SNAP={}}
     LAST=0;SNAP={};saveSyncState();await syncNow();if(syncSt!=='ok')throw new Error(syncErr||'Ulanib bo\'lmadi');if(CS)csSet('sync',JSON.stringify(SYNC)).catch(()=>{});return j}
   catch(e){SYNC=old;saveSyncState();setSync(SYNC.url?'err':'off');throw e}}
+/* Rahbar bu qurilmani ro'yxatdan chiqargan: bazadan uziladi va qurilmadagi nusxa tozalanadi (umumiy bazaga hech narsa yuborilmaydi) */
+let KICKED=false;
+function kickedOut(){if(KICKED)return;KICKED=true;disconnectFarm();db=blank();try{localStorage.removeItem('baliq_chat')}catch(e){}persist();try{dirty()}catch(e){}
+  setTimeout(()=>{const t=tr("Siz xo'jalik ro'yxatidan chiqarildingiz. Ma'lumotlarni ko'rish uchun rahbarga murojaat qiling.");try{if(TG&&TG.showAlert)TG.showAlert(t);else toast(t)}catch(e){toast(t)}try{go('home')}catch(e){render(true)}},50)}
 function disconnectFarm(){SYNC={url:'',key:''};SNAP={};LAST=0;saveSyncState();if(CS)csSet('sync','').catch(()=>{});setSync('off')}
 async function loadSyncCfg(){if(SYNC.url||!CS)return;try{const t=(await csGet(['sync'])).sync;if(t){const o=JSON.parse(t);if(o.url&&o.key){SYNC=o;saveSyncState();setSync('wait')}}}catch(e){}}
 /* Hash orqali ulanish havolasi: ...#join=KOD */
@@ -1577,7 +1595,7 @@ function purgeTrash(){const lim=Date.now()-30*864e5;const n=db.trash.length;db.t
 
 /* ================= ROLLAR ================= */
 const canFin=()=>!ME||ME.role!=='ishchi';
-const FIN_VIEWS=['sales','clients','client','debts','prices','expenses','profit','reports','analytics','orders','staff','worker'];
+const FIN_VIEWS=['members','sales','clients','client','debts','prices','expenses','profit','reports','analytics','orders','staff','worker'];
 const noAccess=()=>["Ruxsat yo'q",`<div class="card">${empty('lock',"Bu bo'lim faqat rahbariyat uchun")}<p class="muted" style="text-align:center">Lavozimingizni Sozlamalar → Profil bo'limida o'zgartirish mumkin (rahbar paroli kerak).</p></div>`];
 const hashPin=p=>h32('baliq:'+p+':pin')+h32(p+'#'+p.length);
 
@@ -1697,6 +1715,36 @@ V.orders=()=>{if(!canFin())return noAccess();const [g,sg]=seg([['act',"Faol"],['
   return["Buyurtmalar",sg+h]};
 window.ordStatus=(id,s)=>{const o=byId('orders',id);if(!o)return;o.status=s;if(ME){o.eby=ME.name;o.eat=Date.now()}changed();haptic('success');render(true)};
 window.ordToSale=id=>{const o=byId('orders',id);if(!o)return;go('form','sales',null,{contact:o.contact,species:o.species,kg:o.kg,price:o.price||'',note:'Buyurtma: '+dshow(o.date),_order:id})};
+
+/* ================= FOYDALANUVCHILAR (kim kirgan, qo'shish, chiqarish) ================= */
+let MEMB=null,MEMB_ERR='',MEMB_AT=0,INV=null;
+async function loadMembers(force){if(!SYNC.url)return;if(!force&&MEMB&&Date.now()-MEMB_AT<20000)return;
+  try{const j=await api('members',null);MEMB=j.list||[];MEMB_AT=Date.now();MEMB_ERR=''}catch(e){MEMB_ERR=e.message}
+  if(cur().v==='members')render(true)}
+/* Bir odamning bir nechta qurilmasi bo'lishi mumkin — Telegram ID bo'yicha birlashtiramiz */
+function membPeople(){const g={};(MEMB||[]).forEach(m=>{const k=m.tg?'t'+m.tg:'d'+m.dev;const o=g[k]||(g[k]={key:k,tg:m.tg,name:'',role:'',devs:[],seen:0,owner:false,me:false,blocked:false});
+  o.devs.push(m.dev);if(m.seen>=o.seen){o.seen=m.seen;if(m.name)o.name=m.name;if(m.role)o.role=m.role}if(!o.name&&m.name)o.name=m.name;o.owner=o.owner||m.owner;o.me=o.me||m.me;o.blocked=o.blocked||m.blocked});
+  return Object.values(g).sort((a,b)=>(b.me-a.me)||(a.blocked-b.blocked)||(b.seen-a.seen))}
+const seenTxt=t=>{if(!t)return tr("hali kirmagan");if(Date.now()-t<10*60000)return tr("hozir faol");const x=new Date(t);const d=ds(x);
+  return (d===today()?tr("bugun"):d===ds(new Date(Date.now()-864e5))?tr("kecha"):pad(x.getDate())+'.'+pad(x.getMonth()+1)+'.'+x.getFullYear())+' '+pad(x.getHours())+':'+pad(x.getMinutes())};
+V.members=()=>{if(!SYNC.url)return["Foydalanuvchilar",`<div class="card">${empty('staff',"Umumiy baza ulanmagan")}<p class="muted" style="text-align:center">Foydalanuvchilarni boshqarish uchun avval Sozlamalarda umumiy bazaga ulaning.</p><button class="btn wide" onclick="go('settings')">Sozlamalar</button></div>`];
+  loadMembers();const ppl=membPeople();const act=ppl.filter(p=>!p.blocked),bl=ppl.filter(p=>p.blocked);
+  const row=p=>{const nm=p.name||tr("Ismi noma'lum");const ini=esc((nm.trim()[0]||'?').toUpperCase());const live=!p.blocked&&p.seen&&Date.now()-p.seen<10*60000;
+    const badges=(p.me?`<span class="mb me">Siz</span>`:'')+(p.owner?`<span class="mb ow">Ega</span>`:'')+(p.blocked?`<span class="mb bl">Chiqarilgan</span>`:'');
+    const btn=p.me||p.owner?'':p.blocked?`<button class="btn sm ghost" onclick='membBack(${js(p.key)},this)'>${ic('restore',15)} <span>Qaytarish</span></button>`:`<button class="btn sm dl" onclick='membKick(${js(p.key)},this)'>${ic('x',15)} <span>Chiqarish</span></button>`;
+    return`<div class="mrow${p.blocked?' off':''}"><div class="mav${live?' live':''}">${ini}</div><div class="m"><div class="mn">${esc(nm)} ${badges}</div><div class="s">${p.role?esc(roleName(p.role)||p.role)+' · ':''}${esc(seenTxt(p.seen))}${p.devs.length>1?' · '+tr('# ta qurilma').replace('#',p.devs.length):''}</div></div>${btn}</div>`};
+  const inv=INV?`<div class="invbox"><p class="s" style="margin:0 0 8px">Havolani yangi foydalanuvchiga yuboring. U havolani ochib, botda Start va «Ilovaga kirish» tugmasini bosadi — ilova o'zi ulanadi.</p><div class="invl" translate="no" onclick='copyTxt(${js(INV.link)})'>${esc(INV.link)}</div><div class="acts" style="margin:8px 0 0"><button class="btn sm" onclick='shareInv()'>${ic('send',15)} <span>Telegram orqali yuborish</span></button><button class="btn sm ghost" onclick='copyTxt(${js(INV.link)})'>${ic('copy',15)} <span>Nusxalash</span></button></div><p class="muted" style="margin:8px 0 0">Havola bir kishi uchun, ${INV.hours||48} soat amal qiladi.</p></div>`:'';
+  return["Foydalanuvchilar",`<div class="card"><div class="ch"><h2>${ic('staff',16)} Ilovadagi foydalanuvchilar</h2>${MEMB?pill(tr('# kishi').replace('#',act.length),'#169b5c'):''}</div>
+    <p class="s" style="margin:0 0 12px">Umumiy bazaga ulangan har bir kishi shu yerda ko'rinadi. Chiqarilgan foydalanuvchi ma'lumotlarni ko'ra olmaydi, uning telefonidagi nusxa ham o'chadi. Umumiy bazadagi ma'lumotlar esa joyida qoladi.</p>
+    <button class="btn wide" onclick="membInvite(this)">${ic('plus',18)} <span>Yangi foydalanuvchi qo'shish</span></button>${inv}</div>
+   <div class="card">${MEMB_ERR&&!MEMB?`<p class="muted">${esc(MEMB_ERR)}</p><button class="btn sm" onclick="loadMembers(true)">Qayta urinish</button>`:!MEMB?`<p class="muted">Yuklanmoqda…</p>`:act.length?act.map(row).join(''):`<p class="muted">Hali hech kim yo'q</p>`}</div>
+   ${bl.length?`<div class="lbl">Chiqarilganlar</div><div class="card">${bl.map(row).join('')}</div>`:''}`]};
+const membFind=k=>membPeople().find(p=>p.key===k);
+window.membInvite=async b=>{b.disabled=true;try{const j=await api('invite',null,{n:(ME&&ME.name)||''});INV={link:j.link,hours:j.hours};haptic('success');render(true)}catch(e){toast(e.message);b.disabled=false}};
+window.shareInv=()=>{if(!INV)return;const txt=tr("Baliq xo'jaligi ilovasiga taklif. Havolani bosing va botda Start tugmasini bosing:");const u='https://t.me/share/url?url='+encodeURIComponent(INV.link)+'&text='+encodeURIComponent(txt);if(TG&&TG.openTelegramLink)TG.openTelegramLink(u);else window.open(u,'_blank')};
+window.membKick=async(k,b)=>{const p=membFind(k);if(!p)return;if(!b.dataset.c){b.dataset.c=1;b.innerHTML=esc(tr("Rostdanmi? Yana bosing"));setTimeout(()=>{if(b.isConnected&&b.dataset.c){delete b.dataset.c;render(true)}},4000);return}
+  b.disabled=true;try{await api('kick',{devs:p.devs,tg:p.tg});haptic('success');toast(tr("# ro'yxatdan chiqarildi").replace('#',p.name||tr('Foydalanuvchi')));await loadMembers(true)}catch(e){toast(e.message);b.disabled=false}};
+window.membBack=async(k,b)=>{const p=membFind(k);if(!p)return;b.disabled=true;try{await api('unkick',{devs:p.devs,tg:p.tg});haptic('success');toast("Qaytarildi");await loadMembers(true)}catch(e){toast(e.message);b.disabled=false}};
 
 /* ================= AI BILAN TEZ KIRITISH: matn, ovoz, chek rasmi ================= */
 let aiq={text:'',busy:false,items:[],err:'',heard:'',rec:null,recT:0,photo:''};
@@ -1990,7 +2038,7 @@ function render(keep){dirty();if(locked){showLock('unlock');return}if(!ME&&cur()
   app.className='';void app.offsetWidth;app.className=keep?(s.v==='home'||s.v==='welcome'?'':'sw'):(s.v==='home'?'hm':s.v==='welcome'?'wl':dir);
   if(keep)scrollTo(0,y);
   placeInd(old);animateIn(app);
-  $('#fab').style.display=['form','settings','welcome','ai','assist','sick','reports','trash'].includes(s.v)?'none':'grid';
+  $('#fab').style.display=['form','settings','welcome','ai','assist','members','sick','reports','trash'].includes(s.v)?'none':'grid';
   if(TG){try{stack.length>1?TG.BackButton.show():TG.BackButton.hide();TG.setHeaderColor(s.v==='home'||s.v==='welcome'?SKINS[SKIN].h[0]:SKINS[SKIN].bg[isDark()?1:0])}catch(e){}}}
 
 /* ================= TEZ QO'SHISH ================= */
