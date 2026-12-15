@@ -1435,7 +1435,7 @@ const recHash=r=>h32(JSON.stringify(r,(k,v)=>k==='u'?undefined:v));
 const SYNCED=COLLS.filter(c=>c!=='trash'||true);
 function saveSyncState(){try{localStorage.setItem('baliq_snap',JSON.stringify(SNAP));localStorage.setItem('baliq_last',String(LAST));localStorage.setItem('baliq_sync',JSON.stringify(SYNC))}catch(e){}}
 const encCode=(url,key)=>btoa(unescape(encodeURIComponent(JSON.stringify({u:url,k:key})))).replace(/=+$/,'');
-function decCode(c){try{c=String(c).trim().replace(/^.*#join=/,'');const o=JSON.parse(decodeURIComponent(escape(atob(c))));if(o.u&&o.k)return{url:o.u,key:o.k}}catch(e){}return null}
+function decCode(c){try{c=String(c).trim().replace(/^.*#join=/,'').split('&')[0];const o=JSON.parse(decodeURIComponent(escape(atob(c))));if(o.u&&o.k)return{url:o.u,key:o.k}}catch(e){}return null}
 async function api(action,body,extra){if(!SYNC.url)throw new Error('NOSYNC');const q=new URLSearchParams(Object.assign({a:action,k:SYNC.key},extra||{}));
   const ctl=new AbortController();const to=setTimeout(()=>ctl.abort(),45000);
   try{const r=await fetch(SYNC.url+(SYNC.url.includes('?')?'&':'?')+q,{method:body?'POST':'GET',body:body?JSON.stringify(body):undefined,headers:body?{'Content-Type':'text/plain;charset=utf-8'}:undefined,redirect:'follow',signal:ctl.signal});
