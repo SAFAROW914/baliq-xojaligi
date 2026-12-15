@@ -334,6 +334,13 @@ html{transition:background-color .35s}
 .askbar .btn{flex:none}.askbar textarea{width:auto}
 
 .hero .kp b{font-size:clamp(15px,4.6vw,21px);overflow:hidden;text-overflow:ellipsis}
+/* Bosh ekran ko'rsatkichlari */
+.hero .kp .kt{cursor:pointer;transition:transform .15s,background .2s;min-width:0}
+.hero .kp .kt:active{transform:scale(.96)}
+.hero .kp .kt span{display:block;line-height:1.25}
+.hero .kp .kt.w{background:rgb(235 70 50/.5);border-color:rgb(255 160 140/.75)}
+.hero .kp .kt.w b{color:#fff}
+.chip .hn{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:rgb(255 255 255/.25);font-size:12px;margin-right:2px}
 
 </style>
 </head>
@@ -395,6 +402,8 @@ const aiLangLine=()=>LANG==='ru'?"MUHIM: javobni faqat RUS tilida yoz (Отве�
 
 /* ================= RUS TILI LUG'ATI ================= */
 RU={
+"Oylik kuni":"День зарплаты",
+"Bugun yem":"Корм сегодня","Eng past O₂":"Мин. O₂","Tungi zamor":"Замор ночью","Ishlar qoldi":"Осталось дел","# kunda o'lim":"Падёж за # дн.","Yem zaxirasi":"Запас корма","Nasiya (bizga)":"Долги нам","Bugun sotuv":"Продажи сегодня","Oylikgacha":"До зарплаты","Shu oy foyda":"Прибыль за месяц","Og'irlik":"Вес","xavf":"риск","yuqori":"высокий","o'rta":"средний","past":"низкий","kun":"дн.","so'm":"сум","kg":"кг","mg/l":"мг/л","Bosh ekran":"Главный экран","Asl holat":"По умолчанию","Bosh ekranning tepasida qaysi ko'rsatkichlar tursin? 3 tagacha tanlang. Bu faqat sizning telefoningizda o'zgaradi.":"Какие показатели показывать вверху главного экрана? Выберите до 3. Меняется только на вашем телефоне.","Kamida bittasi qolishi kerak":"Должен остаться хотя бы один","Ko'pi bilan 3 ta. Avval bittasini olib tashlang":"Максимум 3. Сначала уберите один",
 "# dan":"с #","# uchun":"за #","# gacha":"до #",
 // --- umumiy ---
 "Baliq xo'jaligi":"Рыбное хозяйство","Bosh sahifa":"Главная","Orqaga":"Назад","Saqlash":"Сохранить","O'chirish":"Удалить","Bugun":"Сегодня","Kecha":"Вчера","Ertaga":"Завтра","# kun oldin":"# дня назад","# haftadan keyin":"через # неделю","# oydan keyin":"через # месяц",
@@ -649,6 +658,7 @@ function applySkin(k){const s=SKINS[k]||SKINS.okean;SKIN=SKINS[k]?k:'okean';cons
   ['deep','aqua','coral','acc2','ai1'].forEach(x=>r.setProperty('--'+x,s[x]));s.h.forEach((c,i)=>r.setProperty('--h'+(i+1),c));
   const m=document.querySelector('meta[name=theme-color]');if(m)m.content=s.h[0]}
 let MODE='auto';
+let HSEL=null;try{HSEL=JSON.parse(localStorage.getItem('baliq_home')||'null')}catch(e){}
 const sysDark=()=>TG?TG.colorScheme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;
 const isDark=()=>MODE==='dark'||(MODE==='auto'&&sysDark());
 function applyMode(m){MODE=['auto','light','dark'].includes(m)?m:'auto';const r=document.documentElement;r.style.colorScheme=MODE==='auto'?(TG?(TG.colorScheme||'light'):''):MODE;r.dataset.mode=MODE;
@@ -697,7 +707,7 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
 
 /* AI sozlamalari — alohida saqlanadi (zaxira nusxaga kirmaydi) */
 let AIC={provider:'gemini',key:'',model:''};
-async function loadAI(){try{if(CS){const u=(await csGet(['ui'])).ui;if(u&&SKINS[u]&&u!==SKIN){applySkin(u);try{localStorage.setItem('baliq_skin',u)}catch(e){}}const lg=(await csGet(['lang'])).lang;if(lg&&lg!==LANG&&['lat','cyr','ru'].includes(lg)){LANG=lg;try{localStorage.setItem('baliq_lang',lg)}catch(e){}}const md=(await csGet(['mode'])).mode;if(md&&md!==MODE){applyMode(md);try{localStorage.setItem('baliq_mode',md)}catch(e){}}}}catch(e){}try{let t=null;if(CS)t=(await csGet(['ai_cfg'])).ai_cfg;if(!t)t=localStorage.getItem('baliq_ai');if(t)AIC=Object.assign(AIC,JSON.parse(t))}catch(e){}}
+async function loadAI(){try{if(CS){const u=(await csGet(['ui'])).ui;if(u&&SKINS[u]&&u!==SKIN){applySkin(u);try{localStorage.setItem('baliq_skin',u)}catch(e){}}const lg=(await csGet(['lang'])).lang;if(lg&&lg!==LANG&&['lat','cyr','ru'].includes(lg)){LANG=lg;try{localStorage.setItem('baliq_lang',lg)}catch(e){}}try{const hs=(await csGet(['home'])).home;if(hs){HSEL=JSON.parse(hs);try{localStorage.setItem('baliq_home',hs)}catch(e){}}}catch(e){}const md=(await csGet(['mode'])).mode;if(md&&md!==MODE){applyMode(md);try{localStorage.setItem('baliq_mode',md)}catch(e){}}}}catch(e){}try{let t=null;if(CS)t=(await csGet(['ai_cfg'])).ai_cfg;if(!t)t=localStorage.getItem('baliq_ai');if(t)AIC=Object.assign(AIC,JSON.parse(t))}catch(e){}}
 async function saveAI(){const t=JSON.stringify(AIC);try{localStorage.setItem('baliq_ai',t)}catch(e){}if(CS)try{await csSet('ai_cfg',t)}catch(e){}}
 
 function toast(t,undo){const el=$('#toast');el.innerHTML=ic('checkok',18,2.6)+'<span>'+esc(t)+'</span>'+(undo?'<button id="undo">Bekor qilish</button>':'');el.classList.toggle('act',!!undo);el.classList.add('show');
@@ -922,13 +932,33 @@ const GROUPS=[
   ['settings',"Sozlamalar",()=>[SYNC.url?'Umumiy baza':AIC.key?'AI ulangan':'Sozlash',SYNC.url?syncLabel():"baza, bot, AI, PIN"]],
   ['trash',"Savat",()=>[db.trash.length+' ta',"o'chirilganlar, 30 kun"]]]]
 ];
+/* Bosh ekran ko'rsatkichlari — har bir rahbar Sozlamalarda o'zi tanlaydi */
+const HT={
+ feed:{l:"Bugun yem",u:"kg",go:"go('feed')",v:()=>({n:sum(planToday(),x=>x.given),f:'short'})},
+ o2:{l:"Eng past O₂",u:"mg/l",go:"go('water')",v:()=>{const o=db.ponds.map(p=>lastWater(p.id)).filter(w=>w&&w.o2!==''&&w.o2!=null).map(w=>N(w.o2));if(!o.length)return{t:'—'};const m=Math.min(...o);return{t:fmt(m,1),w:m<4}}},
+ zamor:{l:"Tungi zamor",u:"xavf",go:"go('weather')",v:()=>{const z=zamorRisk();if(!z)return{t:'—'};return{t:z.level>=3?'yuqori':z.level>=2?"o'rta":'past',w:z.level>=2}}},
+ tasks:{l:"Ishlar qoldi",u:"bugun",go:"go('tasks')",v:()=>{const t=tasksToday().filter(x=>!taskDone(x.t,x.d));return{n:t.length,w:t.some(x=>x.late)}}},
+ dead7:{l:"# kunda o'lim",u:"dona",go:"go('fish');setSeg('deaths')",v:()=>{const n=sum(db.deaths.filter(r=>daysAgo(r.date)<=7),r=>r.count),a=farmTotals().alive;return{n,w:a>0&&n>a*.01}}},
+ feedstock:{l:"Yem zaxirasi",u:"kun",go:"go('feed')",v:()=>{const d=Object.values(feedStock()).map(x=>x.days).filter(x=>x!=null);if(!d.length)return{t:'—'};const m=Math.max(0,Math.floor(Math.min(...d)));return{n:m,w:m<=3}}},
+ debts:{fin:1,l:"Nasiya (bizga)",u:"so'm",go:"go('debts')",v:()=>{const t=today();const late=db.loans.some(r=>r.dir==='berdik'&&r.due&&r.due<t&&balanceOf(r.contact)>0);return{n:balances().they,f:'short',w:late}}},
+ orders:{fin:1,l:"Buyurtmalar",u:"bugun",go:"go('orders')",v:()=>{const t=today();const o=db.orders.filter(r=>(r.status==='yangi'||r.status==='tayyor')&&r.due&&r.due<=t);return{n:o.length,w:o.some(r=>r.due<t)}}},
+ sales:{fin:1,l:"Bugun sotuv",u:"so'm",go:"go('sales')",v:()=>({n:sum(db.sales.filter(r=>r.date===today()),saleTotal),f:'short'})},
+ payday:{fin:1,l:"Oylikgacha",u:"kun",go:"go('staff')",v:()=>{const d=db.workers.filter(w=>N(w.salary)).map(nextPayday).filter(Boolean).map(x=>x.days);if(!d.length)return{t:'—'};const m=Math.min(...d);return m?{n:m,w:m<=2}:{t:'Bugun',l:'Oylik kuni',u:'',w:1}}},
+ profit:{fin:1,l:"Shu oy foyda",u:"so'm",go:"go('profit')",v:()=>{const p=money(mon0()).profit;return{n:p,f:'short',w:p<0}}},
+ alive:{l:"Tirik baliq",u:"dona",go:"go('fish')",v:()=>({n:farmTotals().alive})},
+ bio:{l:"Og'irlik",u:"kg",go:"go('fish')",v:()=>({n:farmTotals().bio,f:'short'})}
+};
+const HT_DEF=()=>canFin()?['feed','o2','debts']:['feed','o2','tasks'];
+function homeTiles(){const ok=k=>HT[k]&&(!HT[k].fin||canFin());let l=(Array.isArray(HSEL)?HSEL:HT_DEF()).filter(ok).slice(0,3);if(!l.length)l=HT_DEF();return l}
+function heroKp(){const l=homeTiles();return`<div class="kp" style="--i:2${l.length!==3?';grid-template-columns:repeat('+l.length+',1fr)':''}">${l.map(k=>{const h=HT[k];let r={t:'—'};try{r=h.v()||r}catch(e){console.error(e)}
+  return`<div class="kt${r.w?' w':''}" onclick="${h.go}">${r.t!=null?`<b>${esc(r.t)}</b>`:`<b data-n="${r.n||0}"${r.f?` data-f="${r.f}"`:''}>0</b>`}<span>${r.l||(k==='dead7'?"7 kunda o'lim":h.l)}${(r.u!=null?r.u:h.u)?', '+(r.u!=null?r.u:h.u):''}</span></div>`}).join('')}</div>`}
 V.home=()=>{const d=new Date(),h=d.getHours(),al=alerts(),t=farmTotals(),m=money(mon0()),pl=planToday();
   const g=pl.reduce((a,x)=>a+x.given,0),k=pl.reduce((a,x)=>a+N(x.p.kg),0),pct=k?Math.min(100,g/k*100):0;
   const todo=pl.filter(x=>x.given<N(x.p.kg));const tt=tasksToday();let j=0;
   return`<div class="hero"><div class="hbtn"><button class="lbtn" translate="no" onclick="openLang(event)" aria-label="Til">${LANGS.find(l=>l[0]===LANG)[2]}</button><button onclick="toggleMode()" aria-label="Kunduzgi yoki tungi rejim">${ic(isDark()?'sun':'moon',20)}</button><button onclick="go('settings')" aria-label="Rang mavzusi">${ic('palette',20)}</button></div><div class="langm" id="langm" translate="no">${LANGS.map(([k,n,c])=>`<button class="${k===LANG?'on':''}" onclick="setLang('${k}')"><b>${c}</b>${n}${k===LANG?ic('checkok',16,3):''}</button>`).join('')}</div><div class="deco">${[[22,21,3,.9],[52,30,14,.6],[70,17,8,.75],[36,38,22,.5]].map(([y,dd,dl,sc])=>`<span class="fsh" style="--y:${y}%;--d:${dd}s;--dl:-${dl}s;--s:${sc}">${FISH}</span>`).join('')}${bubbles(9)}</div>
    <div class="wrap"><div class="hi" style="--i:0"><span>${HAFTA[d.getDay()]}, ${d.getDate()}-${OY[d.getMonth()]}</span>${SYNC.url?`<i id="syncdot" class="sdot ${syncSt}" title="${esc(syncLabel())}" onclick="syncNow();toast(syncLabel())"></i>`:''}</div>
    <h1 style="--i:1"><span>${h<5?'Xayrli tun':h<11?'Xayrli tong':h<17?'Xayrli kun':'Xayrli kech'}</span>${firstName()?', '+esc(firstName()):''}!</h1>
-   <div class="kp" style="--i:2"><div><b data-n="${t.alive}">0</b><span>tirik baliq, dona</span></div><div><b data-n="${t.bio}" data-f="short">0</b><span>og'irlik, kg</span></div>${canFin()?`<div><b data-n="${m.profit}" data-f="short">0</b><span>shu oy foyda</span></div>`:`<div><b data-n="${g}" data-f="short">0</b><span>bugun yem, kg</span></div>`}</div>
+   ${heroKp()}</div>
   </div>${WAVES}</div>
   <div class="wrap lift">
    <div class="today"><div class="hd" onclick="go('feed')"><div class="tw"><svg class="ring" viewBox="0 0 66 66"><circle cx="33" cy="33" r="27" class="rb"/><circle cx="33" cy="33" r="27" class="rf" data-ring="${pct}"/></svg><div class="rt" data-n="${pct}" data-f="pct">0%</div></div>
@@ -1390,6 +1420,8 @@ V.settings=()=>{const p=AIC.provider||'gemini';
    <div class="row" style="cursor:default"><div class="m"><div>PIN-kod</div><div class="s">${PINH?"Ilova ochilganda PIN so'raladi":"O'rnatilmagan"}</div></div>${PINH?`<button class="btn sm ghost" onclick="showLock('off')">O'chirish</button>`:`<button class="btn sm" onclick="showLock('set1')">O'rnatish</button>`}</div>
    ${canFin()?`<div class="row" style="cursor:default"><div class="m"><div>Rahbar paroli</div><div class="s">${CFG().rpin?"Rahbar lavozimini tanlash parol bilan":"Ishchilar ham rahbar lavozimini tanlay oladi"}</div></div><button class="btn sm ${CFG().rpin?'ghost':''}" onclick="setRpin()">${CFG().rpin?"O'zgartirish":"O'rnatish"}</button></div><div class="fld" id="rpbox" hidden style="margin:8px 0 0"><div class="inp"><input id="rpin" type="password" inputmode="numeric" placeholder="Yangi rahbar paroli (kamida 4 belgi)"></div><button class="btn sm" style="margin-top:8px" onclick="saveRpin()">Saqlash</button></div>`:''}</div>
   <div class="card"><div class="row" onclick="go('trash')">${tag('trash')}<div class="m"><div>O'chirilganlar savati</div><div class="s">${db.trash.length} <span>ta yozuv</span></div></div>${ic('chev',18)}</div><div class="row" onclick="go('weather')">${tag('weather')}<div class="m"><div>Ob-havo joylashuvi</div><div class="s">${esc(CFG().loc?CFG().loc.name:'tanlanmagan')}</div></div>${ic('chev',18)}</div></div>
+  <div class="card"><div class="ch"><h2>${ic('home',16)} Bosh ekran</h2>${Array.isArray(HSEL)?`<a onclick="resetHT()">Asl holat</a>`:''}</div><p class="muted" style="margin:0 2px 12px">Bosh ekranning tepasida qaysi ko'rsatkichlar tursin? 3 tagacha tanlang. Bu faqat sizning telefoningizda o'zgaradi.</p>
+   <div class="chips">${Object.entries(HT).filter(([,h])=>!h.fin||canFin()).map(([k,h])=>{const i=homeTiles().indexOf(k);return`<button class="chip ${i>=0?'on':''}" onclick="toggleHT('${k}')">${i>=0?`<b class="hn">${i+1}</b>`:''}${k==='dead7'?"7 kunda o'lim":esc(h.l)}</button>`}).join('')}</div></div>
   <div class="card"><h2 translate="no">Til / Тил / Язык</h2><div class="chips" translate="no">${LANGS.map(([k,n,c])=>`<button class="chip ${k===LANG?'on':''}" onclick="setLang('${k}')"><b>${c}</b>&nbsp;${n}</button>`).join('')}</div></div>
   <div class="card"><h2>${ic(isDark()?'moon':'sun',16)} Rejim</h2><div class="seg mode" style="margin:0"><i class="ind"></i>${[['auto','Avtomatik'],['light','Kunduzgi'],['dark','Tungi']].map(([k,t])=>`<button class="${MODE===k?'on':''}" onclick="setMode('${k}')">${ic(k==='light'?'sun':k==='dark'?'moon':'auto',16)} ${t}</button>`).join('')}</div><p class="muted" style="margin:10px 2px 0">${MODE==='auto'?"Telefon yoki Telegram sozlamasiga qarab o'zi almashadi.":MODE==='dark'?"Doim tungi rejim — kechasi ko'zni charchatmaydi.":"Doim kunduzgi rejim — quyosh ostida yaxshi o'qiladi."}</p></div>
   <div class="card"><h2>${ic('palette',16)} Ilova rangi</h2><div class="skins">${Object.entries(SKINS).map(([k,s])=>`<button class="skin ${k===SKIN?'on':''}" onclick="setSkin('${k}')"><i style="background:linear-gradient(150deg,${s.h[0]},${s.h[1]} 50%,${s.h[2]});--k:${s.coral}"></i>${esc(s.n)}</button>`).join('')}</div></div>
@@ -1407,6 +1439,9 @@ window.setLang=k=>{LANG=k;try{localStorage.setItem('baliq_lang',k)}catch(e){}if(
 window.openLang=e=>{e&&e.stopPropagation();const m=$('#langm');if(m){m.classList.toggle('open');haptic()}};
 window.closeLang=()=>{const m=$('#langm');if(m)m.classList.remove('open')};
 document.addEventListener('click',e=>{if(!e.target.closest('#langm,.lbtn'))closeLang()});
+const saveHT=()=>{const t=HSEL?JSON.stringify(HSEL):'';try{t?localStorage.setItem('baliq_home',t):localStorage.removeItem('baliq_home')}catch(e){}if(CS)csSet('home',t).catch(()=>{});haptic('success');render(true)};
+window.toggleHT=k=>{let l=homeTiles().slice();const i=l.indexOf(k);if(i>=0){if(l.length<=1){toast("Kamida bittasi qolishi kerak");return}l.splice(i,1)}else{if(l.length>=3){toast("Ko'pi bilan 3 ta. Avval bittasini olib tashlang");return}l.push(k)}HSEL=l;saveHT()};
+window.resetHT=()=>{HSEL=null;saveHT()};
 window.setMode=m=>{applyMode(m);try{localStorage.setItem('baliq_mode',m)}catch(e){}if(CS)csSet('mode',m).catch(()=>{});haptic('success');render(true)};
 window.toggleMode=()=>setMode(isDark()?'light':'dark');
 window.setSkin=k=>{applySkin(k);try{localStorage.setItem('baliq_skin',k)}catch(e){}if(CS)csSet('ui',k).catch(()=>{});haptic('success');render(true);
