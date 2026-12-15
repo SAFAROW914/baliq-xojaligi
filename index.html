@@ -1272,7 +1272,7 @@ function diagnose(sel,sp,pid){const w=pid?lastWater(pid):null;const temp=w&&w.te
     return{d,p:Math.min(.97,p)}}).filter(Boolean).sort((a,b)=>b.p-a.p).slice(0,5)}
 
 /* ================= SUN'IY INTELLEKT ================= */
-const DEF_MODEL={gemini:'gemini-3.8-flash',claude:'claude-sonnet-5-5'};
+const DEF_MODEL={gemini:'gemini-3.5-flash',claude:'claude-sonnet-5-5'};
 let dx={sym:[],pond:'',species:'',note:'',photos:[],busy:false,res:'',err:'',q:'',qa:[]};
 function farmContext(pid,sp){const L=[];const t=farmTotals();L.push(`Xo'jalik: ${db.ponds.length} ta ko'l, jami ~${fmt(t.alive)} dona baliq (~${fmt(t.bio)} kg). Turlar: ${SPECIES.join(', ')}.`);
   const ps=pid?[byId('ponds',pid)].filter(Boolean):db.ponds;
@@ -1283,7 +1283,7 @@ function farmContext(pid,sp){const L=[];const t=farmTotals();L.push(`Xo'jalik: $
 const SYS0="Sen tajribali ixtiopatolog (baliq kasalliklari mutaxassisi) va baliqchilik bo'yicha maslahatchisan. O'zbekistondagi hovuz baliqchiligi (karp, do'ngpeshona, oq amur, pyostri) bilan ishlaysan. Aniq, amaliy va qisqa yoz. Dori dozasini aniq aytishdan oldin veterinar bilan tasdiqlashni tavsiya qil. Xavfli virusli kasallik gumon qilinsa, veterinariya xizmatiga xabar berishni ayt.";
 const SYSF=()=>SYS0+' '+aiLangLine();
 async function aiCall(text,images,json){const SYS=SYSF();if(!AIC.key)throw new Error("NOKEY");const prov=AIC.provider||'gemini';const model=(AIC.model||'').trim()||DEF_MODEL[prov];
-  const ctl=new AbortController();const to=setTimeout(()=>ctl.abort(),90000);
+  const ctl=new AbortController();const to=setTimeout(()=>ctl.abort(),150000);
   try{if(prov==='claude'){const content=[...(images||[]).map(b=>({type:'image',source:{type:'base64',media_type:'image/jpeg',data:b}})),{type:'text',text}];
       const r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',signal:ctl.signal,headers:{'content-type':'application/json','x-api-key':AIC.key,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},body:JSON.stringify({model,max_tokens:2000,system:SYS,messages:[{role:'user',content}]})});
       const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(apiErr(r.status,j.error&&j.error.message));return(j.content||[]).map(x=>x.text||'').join('').trim()}
@@ -1294,16 +1294,18 @@ async function aiCall(text,images,json){const SYS=SYSF();if(!AIC.key)throw new E
   catch(e){if(e.name==='AbortError')throw new Error("Javob kutish vaqti tugadi. Internetni tekshirib, qayta urinib ko'ring.");if(e instanceof TypeError)throw new Error("AI serveriga ulanib bo'lmadi. Internetni tekshiring.");throw e}
   finally{clearTimeout(to)}}
 /* Gemini: band bo'lsa qayta urinish va boshqa modelga o'tish */
-const GEM_FB=['gemini-3.8-flash','gemini-3.7-flash','gemini-3.6-flash','gemini-3.5-flash','gemini-2.5-flash','gemini-3.5-flash-lite','gemini-3.1-flash-lite','gemini-2.5-flash-lite'];
+const GEM_FB=['gemini-3.5-flash','gemini-3.6-flash','gemini-2.5-flash','gemini-3.5-flash-lite','gemini-3.7-flash','gemini-3.1-flash-lite','gemini-2.5-flash-lite','gemini-3.8-flash'];
 let GEM_TMP={m:'',t:0};
 async function listGemini(){try{const r=await fetch('https://generativelanguage.googleapis.com/v1beta/models?pageSize=200',{headers:{'x-goog-api-key':AIC.key}});if(!r.ok)return null;const j=await r.json();
   return(j.models||[]).filter(m=>(m.supportedGenerationMethods||[]).includes('generateContent')).map(m=>m.name.replace('models/','')).filter(n=>/^gemini-[\d.]+-flash(-lite)?$/.test(n))}catch(e){return null}}
 async function gemRun(body,signal){
   const set=(AIC.model||'').trim()||DEF_MODEL.gemini;const first=GEM_TMP.m&&Date.now()-GEM_TMP.t<15*60e3?GEM_TMP.m:set;
-  const post=m=>fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(m)}:generateContent`,{method:'POST',signal,headers:{'content-type':'application/json','x-goog-api-key':AIC.key},body:JSON.stringify(body)}).then(async r=>({r,j:await r.json().catch(()=>({}))}));
+  const post=async m=>{const c=new AbortController(),t=setTimeout(()=>c.abort(),30000),f=()=>c.abort();if(signal)signal.addEventListener('abort',f);
+    try{const r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(m)}:generateContent`,{method:'POST',signal:c.signal,headers:{'content-type':'application/json','x-goog-api-key':AIC.key},body:JSON.stringify(body)});return{r,j:await r.json().catch(()=>({}))}}
+    catch(e){if(signal&&signal.aborted)throw e;if(e.name==='AbortError')return{r:{ok:false,status:504},j:{}};throw e}finally{clearTimeout(t);if(signal)signal.removeEventListener('abort',f)}};
   const busy=x=>x.r.status>=500||x.r.status===429;const gone=x=>x.r.status===404||(x.r.status===400&&/model/i.test(JSON.stringify(x.j)));
   let x=await post(first);
-  if(busy(x)){await new Promise(z=>setTimeout(z,1500));x=await post(first)}
+  if(busy(x)&&x.r.status!==504){await new Promise(z=>setTimeout(z,1500));x=await post(first)}
   if(x.r.ok||!(busy(x)||gone(x)))return x;
   const goneFirst=gone(x),avail=await listGemini();
   let c=GEM_FB.concat((avail||[]).sort((a,b)=>parseFloat(b.split('-')[1])-parseFloat(a.split('-')[1]))).filter((m,i,a)=>a.indexOf(m)===i&&m!==first);
