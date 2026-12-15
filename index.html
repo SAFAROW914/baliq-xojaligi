@@ -341,6 +341,26 @@ html{transition:background-color .35s}
 .hero .kp .kt.w{background:rgb(235 70 50/.5);border-color:rgb(255 160 140/.75)}
 .hero .kp .kt.w b{color:#fff}
 .chip .hn{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:rgb(255 255 255/.25);font-size:12px;margin-right:2px}
+/* AI yordamchi */
+.aibar.ast .mi{background:linear-gradient(135deg,#7c4dff,#22b8cf)}
+.asthero{display:flex;gap:14px;align-items:flex-start}
+.asthero .ah{width:48px;height:48px;border-radius:16px;flex:none;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,#7c4dff,#22b8cf)}
+.asthero b{display:block;font-size:16px;margin-bottom:4px}.asthero .s{color:var(--hint);font-size:13.5px;line-height:1.45}
+.asg{margin:4px 2px 14px}.asg h5{margin:0 0 8px;font-size:12.5px;text-transform:uppercase;letter-spacing:.04em;color:var(--hint)}
+.asg .chip{text-align:start;white-space:normal;line-height:1.3}
+.bq .aimg{display:inline-flex;align-items:center;gap:3px;opacity:.85;font-size:12px}
+.ba .bact{display:flex;justify-content:flex-end;margin:2px -6px 2px 0}
+.ba .bact button{border:0;background:none;color:var(--hint);display:inline-flex;align-items:center;gap:4px;font-size:12.5px;padding:6px;cursor:pointer;border-radius:10px}
+.ba .bact button:active{background:var(--soft)}
+.ba table{border-collapse:collapse;width:100%;font-size:13px;margin:8px 0;display:block;overflow-x:auto}
+.ba th,.ba td{border:1px solid var(--line,rgb(0 0 0/.08));padding:5px 7px;text-align:start}
+.askbar .att,.askbar .mic2{width:44px;height:52px;border-radius:14px;flex:none;display:grid;place-items:center;cursor:pointer}
+.askbar.rec .recbox{flex:1;display:flex;align-items:center;gap:10px;min-height:52px;padding:0 16px;border-radius:16px;background:var(--card);box-shadow:var(--sh);position:relative;overflow:hidden}
+.askbar.rec .rdot{width:12px;height:12px;border-radius:50%;background:#e5483b;animation:rp 1s infinite}
+.askbar.rec #lvl{position:absolute;left:0;bottom:0;height:4px;width:calc(var(--l,0)*100%);background:linear-gradient(90deg,#22b8cf,#7c4dff);transition:width .1s}
+.askbar.rec .stop{background:#e5483b}
+@keyframes rp{50%{opacity:.3}}
+.photos.sm{grid-template-columns:repeat(6,minmax(0,1fr));margin-bottom:8px}
 
 </style>
 </head>
@@ -402,6 +422,7 @@ const aiLangLine=()=>LANG==='ru'?"MUHIM: javobni faqat RUS tilida yoz (Отве�
 
 /* ================= RUS TILI LUG'ATI ================= */
 RU={
+"AI yordamchi":"AI-помощник","Maslahat, tahlil va har qanday savol":"Советы, анализ и любые вопросы","Savol bering":"Задайте вопрос","# ta savol":"# вопр.","maslahat va tahlil":"советы и анализ","Xo'jalik tahlili":"Анализ хозяйства","Maslahat":"Советы","Shu oydagi foyda va xarajatlarni tahlil qilib ber":"Проанализируй прибыль и расходы за этот месяц","Bugun qaysi ishlarni qilishim kerak?":"Какие дела мне нужно сделать сегодня?","Qaysi ko'lda muammo bor? Nimaga e'tibor berishim kerak?":"В каком пруду проблемы? На что обратить внимание?","Qaysi xarajatlarni kamaytirsa bo'ladi?":"Какие расходы можно сократить?","Yem zaxirasi qachongacha yetadi?":"На сколько хватит запаса корма?","Ertangi kun uchun ish rejasi tuzib ber":"Составь план работ на завтра","Qishlashga ko'llarni qanday tayyorlash kerak?":"Как подготовить пруды к зимовке?","Zamor xavfini qanday kamaytirsam bo'ladi?":"Как снизить риск замора?","Bahorda qaysi baliqdan qancha tashlagan ma'qul?":"Сколько и какой рыбы лучше зарыбить весной?","Qarzdor mijozga muloyim eslatma xat yozib ber":"Напиши вежливое напоминание клиенту-должнику","Ishdan javob so'rab ariza yozib ber":"Напиши заявление на отгул","1 gektar ko'lga qancha ohak kerak? Hisoblab ber":"Сколько извести нужно на 1 гектар пруда? Посчитай","Baliq sotish uchun e'lon matni yozib ber":"Напиши объявление о продаже рыбы","Rus tilidagi matnni o'zbekchaga tarjima qilib ber":"Переведи текст с русского на узбекский","Assalomu alaykum! Men AI yordamchiman.":"Здравствуйте! Я AI-помощник.","Xo'jaligingizning barcha ma'lumotlarini bilaman: ko'llar, baliqlar, yem, pul va nasiyalar.":"Я знаю все данные вашего хозяйства: пруды, рыбу, корм, деньги и долги.","Xo'jaligingiz ma'lumotlarini bilaman: ko'llar, baliqlar, yem va ishlar.":"Я знаю данные вашего хозяйства: пруды, рыбу, корм и задачи.","Maslahat, tahlil, hisob-kitob, xat yozish — istalgan savolni bering. Yozing, gapiring yoki rasm yuboring.":"Советы, анализ, расчёты, составление писем — задавайте любой вопрос. Пишите, говорите или отправьте фото.","Nusxa":"Копировать","Nusxa olindi":"Скопировано","Qayta urinish":"Повторить","AI xato qilishi mumkin. Muhim qarorlarni tekshirib qabul qiling.":"AI может ошибаться. Важные решения проверяйте.","AI yordamchi javob berdi":"AI-помощник ответил","Ovozli savol…":"Голосовой вопрос…","Ovozli savol":"Голосовой вопрос","Ovozli savol faqat Gemini bilan ishlaydi":"Голосовые вопросы работают только с Gemini","Savolingizni yozing":"Напишите вопрос","Bepul Gemini kalitini Sozlamalarga kiriting — 2 daqiqalik ish.":"Введите бесплатный ключ Gemini в Настройках — дело 2 минут.",
 "Oylik kuni":"День зарплаты",
 "Bugun yem":"Корм сегодня","Eng past O₂":"Мин. O₂","Tungi zamor":"Замор ночью","Ishlar qoldi":"Осталось дел","# kunda o'lim":"Падёж за # дн.","Yem zaxirasi":"Запас корма","Nasiya (bizga)":"Долги нам","Bugun sotuv":"Продажи сегодня","Oylikgacha":"До зарплаты","Shu oy foyda":"Прибыль за месяц","Og'irlik":"Вес","xavf":"риск","yuqori":"высокий","o'rta":"средний","past":"низкий","kun":"дн.","so'm":"сум","kg":"кг","mg/l":"мг/л","Bosh ekran":"Главный экран","Asl holat":"По умолчанию","Bosh ekranning tepasida qaysi ko'rsatkichlar tursin? 3 tagacha tanlang. Bu faqat sizning telefoningizda o'zgaradi.":"Какие показатели показывать вверху главного экрана? Выберите до 3. Меняется только на вашем телефоне.","Kamida bittasi qolishi kerak":"Должен остаться хотя бы один","Ko'pi bilan 3 ta. Avval bittasini olib tashlang":"Максимум 3. Сначала уберите один",
 "# dan":"с #","# uchun":"за #","# gacha":"до #",
@@ -587,6 +608,7 @@ const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* ================= IKONKALAR ================= */
 const P={
+copy:'<rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>',
  ponds:'<path d="M2 6c.6.5 1.2 1 2.5 1C7 7 7 5 9.5 5s2.5 2 5 2 2.5-2 5-2c1.3 0 1.9.5 2.5 1M2 12c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2c1.3 0 1.9.5 2.5 1M2 18c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2c1.3 0 1.9.5 2.5 1"/>',
  fish:'<path d="M6.5 12c.94-3.46 4.94-6 8.5-6 3.56 0 6.06 2.54 7 6-.94 3.47-3.44 6-7 6s-7.56-2.53-8.5-6Z"/><path d="M18 12v.5M16 17.93a9.77 9.77 0 0 1 0-11.86M7 10.67C7 8 5.58 5.97 2.73 5.5c-1 1.5-1 5 .23 6.5-1.24 1.5-1.24 5-.23 6.5C5.58 18.03 7 16 7 13.33"/>',
  feed:'<path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="M3.3 7 12 12l8.7-5M12 22V12M7.5 4.2l9 5.2"/>',
@@ -673,13 +695,15 @@ const csSet=(k,v)=>new Promise((res,rej)=>{try{CS.setItem(k,v,(e,ok)=>e?rej(e):r
 const csDel=k=>new Promise(res=>{try{CS.removeItem(k,()=>res())}catch(e){res()}});
 const CH=3900;let lastChunks=[];
 function blank(){const o={v:2};COLLS.forEach(c=>o[c]=[]);for(let i=1;i<=8;i++)o.ponds.push({id:uid()+i,name:i+"-ko'l"});return o}
-async function load(){let txt=null;
-  if(CS){try{const n=+((await csGet(['db_n'])).db_n||0);if(n){const keys=[...Array(n)].map((_,i)=>'db_'+i);const out={};
+let BLANK=false;
+async function load(){let txt=null;const synced=typeof SYNC!=='undefined'&&SYNC.url;
+  if(synced){try{txt=localStorage.getItem('baliq_db')}catch(e){}try{if(txt)JSON.parse(txt)}catch(e){txt=null}}
+  if(!txt&&CS){try{const n=+((await csGet(['db_n'])).db_n||0);if(n){const keys=[...Array(n)].map((_,i)=>'db_'+i);const out={};
       for(let i=0;i<keys.length;i+=50)Object.assign(out,await csGet(keys.slice(i,i+50)));
       lastChunks=keys.map(k=>out[k]||'');txt=lastChunks.join('')}}catch(e){console.warn(e)}}
   if(!txt){try{txt=localStorage.getItem('baliq_db')}catch(e){}}
   try{db=txt?JSON.parse(txt):null}catch(e){db=null}
-  if(!db||typeof db!=='object')db=blank();
+  if(!db||typeof db!=='object'){db=blank();BLANK=true}
   migrate(db)}
 function migrate(d){COLLS.forEach(c=>{if(!Array.isArray(d[c]))d[c]=[]});
   if((d.v||1)<2){
@@ -695,7 +719,7 @@ let saveT=null,saving=false,again=false;
 function persist(){clearTimeout(saveT);saveT=setTimeout(saveNow,350)}
 async function saveNow(){clearTimeout(saveT);if(saving){again=true;return}saving=true;
   try{const txt=JSON.stringify(db);try{localStorage.setItem('baliq_db',txt)}catch(e){}
-    if(CS){const n=Math.ceil(txt.length/CH)||1;if(n>1000){toast("Bulut xotirasi to'lmoqda — zaxira nusxa oling");return}
+    if(CS&&!(typeof SYNC!=='undefined'&&SYNC.url)){const n=Math.ceil(txt.length/CH)||1;if(n>1000){toast("Bulut xotirasi to'lmoqda — zaxira nusxa oling");return}
       const ch=[...Array(n)].map((_,i)=>txt.slice(i*CH,(i+1)*CH));
       for(let i=0;i<n;i++)if(ch[i]!==lastChunks[i])await csSet('db_'+i,ch[i]);
       if(lastChunks.length!==n)await csSet('db_n',String(n));
@@ -901,7 +925,7 @@ const WAVES=`<div class="wv"><svg class="w1" viewBox="0 0 800 72" preserveAspect
 const pill=(t,c)=>`<span class="pill" style="--c:${c}">${esc(t)}</span>`;
 
 /* ================= BOSH SAHIFA ================= */
-const TIC={stock:'box',orders:'order',reports:'report',equip:'gear',analytics:'analytics',trash:'trash',weather:'weather',ai:'mic'};
+const TIC={stock:'box',orders:'order',reports:'report',equip:'gear',analytics:'analytics',trash:'trash',weather:'weather',ai:'mic',assist:'ai'};
 const FIN_TILES=['sales','orders','clients','debts','prices','expenses','profit','analytics','reports','staff'];
 const GROUPS=[
  ["Ishlab chiqarish",[
@@ -910,6 +934,7 @@ const GROUPS=[
   ['feed',"Yem nazorati",()=>[kgT(Object.values(feedStock()).reduce((a,x)=>a+Math.max(0,x.left),0)),'omborda qoldi']],
   ['water',"Suv nazorati",()=>{const d=db.water.map(r=>r.date).sort().pop();return[d?dshow(d):'—','oxirgi tekshiruv']}],
   ['check',"Baliq tekshiruvi",()=>{const d=db.check.map(r=>r.date).sort().pop();return[d?dshow(d):'—','oxirgi tekshiruv']}],
+  ['assist',"AI yordamchi",()=>[asst.msgs.length?asst.msgs.length+' ta savol':'Savol bering','maslahat va tahlil']],
   ['sick',"Kasalliklar va AI",()=>{const n=db.sick.filter(r=>r.status&&r.status!=='tuzaldi').length;return[n?n+' ta faol':"Sog'lom",'rasm orqali AI tahlil']}],
   ['weather',"Ob-havo",()=>{const z=zamorRisk();const d=WX&&WX.d;return[d?Math.round(d.temperature_2m_max[0])+'° / '+Math.round(d.temperature_2m_min[0])+'°':'—',z?(z.level>=3?'zamor xavfi yuqori':z.level>=2?"zamor xavfi o'rtacha":'zamor xavfi past'):(CFG().loc?'prognoz':'joylashuvni tanlang')]}],
   ['equip',"Uskunalar",()=>{const due=db.equip.filter(e=>{const n=equipDue(e);return n&&n.days<=3}).length;return[db.equip.length+' ta',due?due+' ta xizmat kerak':'texnik xizmat']}],
@@ -968,6 +993,7 @@ V.home=()=>{const d=new Date(),h=d.getHours(),al=alerts(),t=farmTotals(),m=money
     ${k&&!todo.length?`<div class="done">${ic('checkok',18,3)}Barakalla! Hamma ko'llarga yem berildi</div>`:''}
     ${!k?`<button class="btn ghost sm" style="margin-top:12px" onclick="go('feed');setSeg('plan')">${ic('plus',16,2.6)} Yem rejasini tuzish</button>`:''}
    </div>
+   <button class="aibar ast" onclick="go('assist')"><span class="mi">${ic('ai',22)}</span><span><b>AI yordamchi</b><small>Maslahat, tahlil va har qanday savol</small></span>${ic('chev',18)}</button>
    <button class="aibar" onclick="go('ai')"><span class="mi">${ic('mic',22)}</span><span><b>Gapiring yoki yozing</b><small>AI o'zi to'g'ri bo'limga kiritadi</small></span>${ic('chev',18)}</button>
    ${(()=>{const z=zamorRisk();const d=WX&&WX.d;if(!CFG().loc||!d)return'';return`<button class="wxbar ${z&&z.level>=2?'z'+z.level:''}" onclick="go('weather')">${ic('weather',22)}<span><b>${Math.round(d.temperature_2m_max[0])}° / ${Math.round(d.temperature_2m_min[0])}° · <span>${esc(WCODE(d.weather_code[0]))}</span></b><small>${z?(z.level>=3?"Bugun tunda zamor xavfi yuqori!":z.level>=2?"Bugun tunda zamor xavfi o'rtacha":"Zamor xavfi past"):esc(CFG().loc.name)}</small></span>${ic('chev',18)}</button>`})()}
    ${tt.length?`<div class="card"><div class="ch"><h2>Bugungi ishlar</h2><a onclick="go('tasks')">Hammasi ›</a></div>${tt.slice(0,5).map(taskRow).join('')}</div>`:''}
@@ -1312,12 +1338,12 @@ function farmContext(pid,sp){const L=[];const t=farmTotals();L.push(`Xo'jalik: $
   return L.join('\n')}
 const SYS0="Sen tajribali ixtiopatolog (baliq kasalliklari mutaxassisi) va baliqchilik bo'yicha maslahatchisan. O'zbekistondagi hovuz baliqchiligi (karp, do'ngpeshona, oq amur, pyostri) bilan ishlaysan. Aniq, amaliy va qisqa yoz. Dori dozasini aniq aytishdan oldin veterinar bilan tasdiqlashni tavsiya qil. Xavfli virusli kasallik gumon qilinsa, veterinariya xizmatiga xabar berishni ayt.";
 const SYSF=()=>SYS0+' '+aiLangLine();
-async function aiCall(text,images,json){const SYS=SYSF();if(!AIC.key)throw new Error("NOKEY");const prov=AIC.provider||'gemini';const model=(AIC.model||'').trim()||DEF_MODEL[prov];
+async function aiCall(text,images,json,sys){const SYS=sys||SYSF();if(!AIC.key)throw new Error("NOKEY");const prov=AIC.provider||'gemini';const model=(AIC.model||'').trim()||DEF_MODEL[prov];
   const ctl=new AbortController();const to=setTimeout(()=>ctl.abort(),150000);
   try{if(prov==='claude'){const content=[...(images||[]).map(b=>({type:'image',source:{type:'base64',media_type:'image/jpeg',data:b}})),{type:'text',text}];
-      const r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',signal:ctl.signal,headers:{'content-type':'application/json','x-api-key':AIC.key,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},body:JSON.stringify({model,max_tokens:2000,system:SYS,messages:[{role:'user',content}]})});
+      const r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',signal:ctl.signal,headers:{'content-type':'application/json','x-api-key':AIC.key,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},body:JSON.stringify({model,max_tokens:sys?4000:2000,system:SYS,messages:[{role:'user',content}]})});
       const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(apiErr(r.status,j.error&&j.error.message));return(j.content||[]).map(x=>x.text||'').join('').trim()}
-    const body={systemInstruction:{parts:[{text:SYS}]},contents:[{role:'user',parts:[...(images||[]).map(b=>({inline_data:{mime_type:'image/jpeg',data:b}})),{text}]}],generationConfig:Object.assign({temperature:json?.2:.4,maxOutputTokens:json?4096:2048},json?{responseMimeType:'application/json'}:{})};
+    const body={systemInstruction:{parts:[{text:SYS}]},contents:[{role:'user',parts:[...(images||[]).map(b=>({inline_data:{mime_type:'image/jpeg',data:b}})),{text}]}],generationConfig:Object.assign({temperature:json?.2:.4,maxOutputTokens:json||sys?4096:2048},json?{responseMimeType:'application/json'}:{})};
     const {r,j}=await gemRun(body,ctl.signal);
     if(!r.ok)throw new Error(apiErr(r.status,j.error&&j.error.message));
     const c=(j.candidates||[])[0];const out=c&&c.content&&(c.content.parts||[]).map(p=>p.text||'').join('').trim();if(!out)throw new Error("AI javob bermadi"+(c&&c.finishReason?' ('+c.finishReason+')':'')+". Qayta urinib ko'ring.");return out}
@@ -1346,9 +1372,10 @@ async function gemRun(body,signal){
   return x}
 function apiErr(s,m){if(s===400&&/key/i.test(m||''))return"API kalit noto'g'ri. Sozlamalardan tekshiring.";if(s===401||s===403)return"API kalit noto'g'ri yoki ruxsat yo'q. Sozlamalardan tekshiring.";if(s===429)return"So'rovlar limiti tugadi. Birozdan keyin qayta urinib ko'ring.";if(s>=500)return"AI serverida vaqtinchalik nosozlik. Keyinroq urinib ko'ring."+(m?' — '+String(m).slice(0,120):'');return'Xato '+s+(m?': '+m:'')}
 function md(t){let h=esc(t);h=h.replace(/^#{1,4}\s*(.+)$/gm,'<h4>$1</h4>').replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/(^|\s)\*(?!\s)(.+?)\*(?=\s|$|[.,!?])/g,'$1<i>$2</i>');
+  h=h.replace(/^(?:\|.*\|[ \t]*\n?)+/gm,m=>{const rows=m.trim().split('\n').filter(l=>!/^\|[\s:|-]+\|?\s*$/.test(l));return'<table>'+rows.map((l,i)=>'<tr>'+l.trim().replace(/^\||\|$/g,'').split('|').map(c=>i?'<td>'+c.trim()+'</td>':'<th>'+c.trim()+'</th>').join('')+'</tr>').join('')+'</table>\n\n'});
   h=h.replace(/^(?:\s*[-*•]\s+.+\n?)+/gm,m=>'<ul>'+m.trim().split(/\n/).map(l=>'<li>'+l.replace(/^\s*[-*•]\s+/,'')+'</li>').join('')+'</ul>');
   h=h.replace(/^(?:\s*\d+[.)]\s+.+\n?)+/gm,m=>'<ol>'+m.trim().split(/\n/).map(l=>'<li>'+l.replace(/^\s*\d+[.)]\s+/,'')+'</li>').join('')+'</ol>');
-  return h.split(/\n{2,}/).map(p=>/^<(h4|ul|ol)/.test(p.trim())?p:'<p>'+p.replace(/\n/g,'<br>')+'</p>').join('')}
+  return h.split(/\n{2,}/).map(p=>/^<(h4|ul|ol|table)/.test(p.trim())?p:'<p>'+p.replace(/\n/g,'<br>')+'</p>').join('')}
 async function compress(file){const url=URL.createObjectURL(file);try{const img=await new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=url});
   const M=1280,sc=Math.min(1,M/Math.max(img.width,img.height));const c=document.createElement('canvas');c.width=Math.round(img.width*sc);c.height=Math.round(img.height*sc);
   c.getContext('2d').drawImage(img,0,0,c.width,c.height);return c.toDataURL('image/jpeg',.82)}finally{URL.revokeObjectURL(url)}}
@@ -1473,7 +1500,7 @@ window.saveKey=()=>{AIC.key=$('#aikey').value.trim();AIC.model=$('#aimodel').val
 window.testAI=async()=>{AIC.key=$('#aikey').value.trim();AIC.model=$('#aimodel').value.trim();if(!AIC.key){toast("Avval kalitni kiriting");return}const b=$('#tbtn');b.disabled=true;b.textContent='Tekshirilmoqda…';
   try{await aiCall("Faqat 'Ishlayapti' deb javob ber.",[]);saveAI();haptic('success');toast("AI ishlayapti!")}catch(e){toast(e.message)}if(b.isConnected){b.disabled=false;b.textContent='Ulanishni tekshirish'}};
 window.copyDb=async()=>{const t=JSON.stringify(db);try{await navigator.clipboard.writeText(t);toast("Nusxa ko'chirildi")}catch(e){$('#imp').value=t;$('#imp').select();toast("Matn pastda — qo'lda ko'chiring")}};
-window.importDb=()=>{try{const d=JSON.parse($('#imp').value);if(!d||!Array.isArray(d.ponds))throw 0;db=migrate(d);changed();toast("Tiklandi");tab('home')}catch(e){toast("Noto'g'ri matn")}};
+window.importDb=()=>{try{const d=JSON.parse($('#imp').value);if(!d||!Array.isArray(d.ponds))throw 0;db=migrate(d);MASS_OK=true;changed();toast("Tiklandi");tab('home')}catch(e){toast("Noto'g'ri matn")}};
 
 /* ================= UMUMIY BAZA (Google Apps Script) BILAN SINXRONLASH ================= */
 let SYNC={url:'',key:''};try{SYNC=Object.assign(SYNC,JSON.parse(localStorage.getItem('baliq_sync')||'{}'))}catch(e){}
@@ -1502,11 +1529,15 @@ function applyRemote(recs){let n=0;const idx={};const ix=c=>idx[c]||(idx[c]=new 
     const d=x.d;if(!d||typeof d!=='object')return;
     if(i<0){db[x.c].push(d);m.set(x.id,db[x.c].length-1);n++}else if(N(db[x.c][i].u)<=N(x.u)&&recHash(db[x.c][i])!==recHash(d)){db[x.c][i]=d;n++}
     SNAP[k]=recHash(i<0?d:db[x.c][i])});return n}
+let MASS_OK=false;
+function resetFromServer(){COLLS.forEach(c=>{db[c]=[]});SNAP={};LAST=0;saveSyncState()}
 async function syncNow(){if(!SYNC.url||!SYNC.key)return;if(syncing){syncAgain=true;return}syncing=true;setSync('busy');
-  try{const ch=localChanges();
-    if(ch.length){for(let i=0;i<ch.length;i+=400){const part=ch.slice(i,i+400);await api('push',{me:meInfo(),recs:part.map(x=>x.del?{c:x.c,id:x.id,u:x.u,del:1}:{c:x.c,id:x.id,u:x.u,d:x.d})});
+  try{let ch=localChanges();
+    const dels=ch.filter(x=>x.del).length,tot=Object.keys(SNAP).length;
+    if(dels>20&&dels>tot*.3&&!MASS_OK){console.warn('Ommaviy o\'chirish to\'xtatildi',dels,tot);resetFromServer();ch=[];toast("Ma'lumotlar umumiy bazadan qayta yuklanmoqda…")}
+    if(ch.length){for(let i=0;i<ch.length;i+=400){const part=ch.slice(i,i+400);await api('push',{me:meInfo(),mass:MASS_OK?1:0,recs:part.map(x=>x.del?{c:x.c,id:x.id,u:x.u,del:1}:{c:x.c,id:x.id,u:x.u,d:x.d})});
         part.forEach(x=>{const k=x.c+'/'+x.id;if(x.del)delete SNAP[k];else SNAP[k]=recHash(x.d)})}
-      saveSyncState();persistLocal()}
+      saveSyncState();persistLocal();MASS_OK=false}
     const j=await api('pull',null,{since:String(LAST)});const n=applyRemote(j.recs||[]);LAST=j.now||LAST;saveSyncState();
     if(n){dirty();persistLocal();if(cur().v==='form'||cur().v==='welcome'||document.querySelector('.recording'))pendingRender=true;else render(true)}
     syncAt=Date.now();syncErr='';setSync('ok')}
@@ -1751,6 +1782,75 @@ V.ai=()=>{const ex=["2-ko'lga 30 kilo yem berdim, 3-ko'lga 25 kilo","Anvar akaga
   ${aiq.items.length?`<div class="card"><div class="ch"><h2>Tekshirib saqlang</h2><span class="s">${aiq.items.length} <span>ta</span></span></div>${aiq.items.map((it,i)=>{const [a,b,r]=aiSummary(it);return`<div class="row aiit ${it.on?'on':''} ${it.ok?'':'miss'}"><button class="ck ${it.on?'on':''}" onclick="aiToggle(${i})" aria-label="Tanlash">${ic('checkok',16,3.2)}</button><div class="m" onclick="aiEdit(${i})" style="cursor:pointer"><div><span>${esc(C[it.coll].t)}</span>: ${esc(a)}</div><div class="s">${esc(b)}</div>${it.miss.length?`<div class="s bad"><span>To'ldirish kerak</span>: ${esc(it.miss.join(', '))}</div>`:''}</div><div class="r">${esc(r)}</div></div>`}).join('')}
    <button class="btn wide big2" style="margin-top:12px" onclick="aiSaveAll()" ${aiq.items.some(x=>x.on&&x.ok)?'':'disabled'}>${ic('checkok',20,2.6)} <span>Tanlanganlarni saqlash</span></button><p class="muted" style="margin-bottom:0">Yozuvni bossangiz, formada tahrirlab saqlaysiz.</p></div>`:''}`]};
 
+/* ================= AI YORDAMCHI — har qanday savolga javob, xo'jalik ma'lumotlarini biladi ================= */
+let asst={busy:false,rec:false,recT:0,imgs:[],msgs:[]};
+try{asst.msgs=JSON.parse(localStorage.getItem('baliq_chat')||'[]')}catch(e){asst.msgs=[]}
+const asstSave=()=>{try{localStorage.setItem('baliq_chat',JSON.stringify(asst.msgs.slice(-30)))}catch(e){}};
+const SYSA=()=>"Sen «Baliq xo'jaligi» ilovasidagi aqlli yordamchisan. Foydalanuvchi — baliqchilik xo'jaligi rahbari yoki xodimi. "+
+ "Har qanday mavzudagi savolga javob ber: baliqchilik va qishloq xo'jaligi, xo'jalik ma'lumotlari tahlili, biznes va moliya, hisob-kitob, xat/ariza/shartnoma matni, tarjima, texnika va kundalik savollar. "+
+ "Quyida xo'jalikning hozirgi ma'lumotlari berilgan. Savol xo'jalikka tegishli bo'lsa, aynan shu raqamlarga tayanib aniq javob ber va hisob-kitobni qisqa ko'rsat; tegishli bo'lmasa, bu ma'lumotlarni tilga olma. "+
+ "Ma'lumot yetarli bo'lmasa, buni ochiq ayt va ilovaga nimani kiritish kerakligini maslahat ber — raqam o'ylab topma. "+
+ "Javoblar aniq va amaliy bo'lsin, ortiqcha so'zsiz; kerak bo'lsa ro'yxat yoki jadval ishlat. Dori dozalari, yuridik va soliq masalalarida mutaxassis bilan tasdiqlashni eslat. "+aiLangLine();
+function monShift(m,k){const d=new Date(+m.slice(0,4),+m.slice(5,7)-1+k,1);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')}
+function assistContext(){const L=[];const now=new Date();L.push(`Bugun: ${today()}, ${HAFTA[now.getDay()]}. Foydalanuvchi: ${ME&&ME.name||'—'} (${roleName(ME&&ME.role)}).`);
+  L.push(farmContext('',''));
+  const fs=Object.entries(feedStock());if(fs.length)L.push('Yem ombori: '+fs.map(([k,x])=>`${k} ${kgT(Math.max(0,x.left))}${x.days!=null?` (~${Math.floor(x.days)} kunga yetadi)`:''}`).join('; '));
+  const pl=planToday();if(pl.length)L.push(`Bugungi yem rejasi: ${fmt(sum(pl,x=>x.given))} / ${fmt(sum(pl,x=>N(x.p.kg)))} kg berildi.`);
+  const tk=tasksToday().filter(x=>!taskDone(x.t,x.d));if(tk.length)L.push('Bugungi bajarilmagan ishlar: '+tk.slice(0,8).map(x=>x.t.title).join('; '));
+  const al=alerts();if(al.length)L.push('Ilovadagi ogohlantirishlar: '+al.slice(0,8).map(a=>a[1]).join('; '));
+  const z=zamorRisk();if(z)L.push('Bu kecha zamor xavfi: '+(z.level>=3?'yuqori':z.level>=2?"o'rta":'past'));
+  const sick=db.sick.filter(r=>r.status&&r.status!=='tuzaldi');if(sick.length)L.push('Faol kasallik holatlari: '+sick.map(r=>`${pondName(r.pond)} — ${r.diagnosis||r.symptoms||''}`).join('; '));
+  if(canFin()){const m0=mon0(),m=money(m0),all=money('');
+    L.push(`Shu oy (${m0}): daromad ${som(m.income)}, xarajat ${som(m.exp)}, sof foyda ${som(m.profit)}.`);
+    L.push('Oxirgi 6 oy (daromad / xarajat): '+[5,4,3,2,1,0].map(k=>{const mm=monShift(m0,-k),x=money(mm);return`${mm}: ${short(x.income)} / ${short(x.exp)}`}).join('; '));
+    L.push(`Barcha yozuvlar bo'yicha: daromad ${som(all.income)}, xarajat ${som(all.exp)}, sof foyda ${som(all.profit)}. Xarajat tarkibi: `+Object.entries(all.cat).filter(([,v])=>v).sort((a,b)=>b[1]-a[1]).map(([k,v])=>k+' '+short(v)).join(', '));
+    const b=balances();L.push(`Nasiya: mijozlarning bizga qarzi ${som(b.they)}, bizning qarzimiz ${som(b.we)}.`);
+    const dl=db.contacts.map(c=>[c.name,balanceOf(c.id)]).filter(x=>x[1]).sort((a,b)=>Math.abs(b[1])-Math.abs(a[1])).slice(0,6);if(dl.length)L.push('Hamkorlar balansi (+ bizga qarzdor, − biz qarzdormiz): '+dl.map(x=>`${x[0]} ${x[1]>0?'+':'−'}${short(Math.abs(x[1]))}`).join('; '));
+    if(db.workers.length)L.push('Ishchilar: '+db.workers.map(w=>`${w.name}${w.role?' ('+w.role+')':''}${w.salary?', oylik '+short(w.salary):''}${w.payday?', '+w.payday+'-sanada':''}`).join('; '));
+    const o=db.orders.filter(r=>r.status==='yangi'||r.status==='tayyor');if(o.length)L.push('Faol buyurtmalar: '+o.map(r=>`${contactName(r.contact)} — ${r.species} ${fmt(r.kg)} kg, ${r.due}`).join('; '));
+    const ps=SPECIES.map(s=>[s,lastPrice(s)]).filter(x=>x[1]);if(ps.length)L.push('Joriy sotuv narxlari: '+ps.map(x=>`${x[0]} ${short(x[1])}/kg`).join(', '));
+    const sm=db.sales.filter(r=>daysAgo(r.date)<=30);if(sm.length)L.push(`Oxirgi 30 kunda sotuv: ${kgT(sum(sm,r=>r.kg))}, ${som(sum(sm,saleTotal))}.`);
+  }else L.push("Bu foydalanuvchi ishchi: unga pul, foyda, maosh va nasiya haqida ma'lumot berma.");
+  return L.join('\n')}
+const asstHist=()=>asst.msgs.slice(-6).filter(x=>x.a&&!x.err).map(x=>`Foydalanuvchi: ${x.q}\nYordamchi: ${x.a.slice(0,900)}`).join('\n\n');
+async function assistAudio(prompt,wav){if((AIC.provider||'gemini')!=='gemini')throw new Error("Ovozli savol faqat Gemini bilan ishlaydi");
+  const body={systemInstruction:{parts:[{text:SYSA()}]},contents:[{role:'user',parts:[{inline_data:{mime_type:'audio/wav',data:wav}},{text:prompt}]}],generationConfig:{temperature:.4,maxOutputTokens:4096}};
+  const {r,j}=await gemRun(body);if(!r.ok)throw new Error(apiErr(r.status,j.error&&j.error.message));const c=(j.candidates||[])[0];const out=c&&c.content&&(c.content.parts||[]).map(p=>p.text||'').join('').trim();if(!out)throw new Error("AI javob bermadi. Qayta urinib ko'ring.");return out}
+const asstScroll=()=>setTimeout(()=>{const l=$('.chat .ba:last-of-type, .chat .bq:last-of-type');window.scrollTo({top:document.body.scrollHeight,behavior:'smooth'})},60);
+async function asstRun(q,wav){if(asst.busy)return;if(!AIC.key){go('settings');toast("Avval AI kalitini kiriting");return}
+  const imgs=asst.imgs.slice();const m={q:q||'',a:'',t:Date.now(),img:imgs.length,voice:!!wav};asst.msgs.push(m);asst.imgs=[];asst.busy=true;render(true);asstScroll();
+  const hist=asstHist();const ctx=assistContext();
+  try{if(wav){const out=await assistAudio(`${hist?'Oldingi suhbat:\n'+hist+'\n\n':''}Xo'jalik ma'lumotlari:\n${ctx}\n\nFoydalanuvchi savolini ovozli yubordi (o'zbek yoki rus tilida). Javobning BIRINCHI qatorida faqat eshitgan savolingni «🎤 » belgisi bilan yoz, keyingi qatordan javob ber.`,wav);
+      const mm=out.match(/^\s*🎤\s*(.+)\n([\s\S]*)$/);if(mm){m.q=mm[1].trim();m.a=mm[2].trim()}else{m.q="Ovozli savol";m.a=out}}
+    else m.a=await aiCall(`${hist?'Oldingi suhbat:\n'+hist+'\n\n':''}Xo'jalik ma'lumotlari:\n${ctx}\n\n${imgs.length?imgs.length+" ta rasm ilova qilingan — savolga javob berishda rasmni diqqat bilan ko'rib chiq.\n\n":''}Foydalanuvchi savoli: ${q}`,imgs,false,SYSA())}
+  catch(e){m.a=e.message==='NOKEY'?"AI kaliti kiritilmagan":e.message;m.err=1}
+  asst.busy=false;asstSave();if(cur().v==='assist'){render(true);asstScroll()}else toast("AI yordamchi javob berdi")}
+window.asstSend=()=>{const el=$('#asq');const q=(el&&el.value||'').trim();if(!q&&!asst.imgs.length){toast("Savolingizni yozing");return}asstRun(q||"Rasmda nima ko'rinyapti? Xo'jaligim uchun nima maslahat berasan?")};
+window.asstAsk=q=>asstRun(q);
+window.asstImg=async inp=>{const fs=[...inp.files].slice(0,3-asst.imgs.length);inp.value='';for(const f of fs){try{asst.imgs.push((await compress(f)).split(',')[1])}catch(e){toast("Rasmni o'qib bo'lmadi")}}render(true)};
+window.asstRmImg=i=>{asst.imgs.splice(i,1);render(true)};
+window.asstMic=async()=>{if(asst.busy)return;if(!AIC.key){go('settings');toast("Avval AI kalitini kiriting");return}
+  if(!asst.rec){try{await recStart();asst.rec=true;asst.recT=Date.now();haptic();render(true);recTimer=setInterval(()=>{const t=$('#asrt');if(t)t.textContent=Math.floor((Date.now()-asst.recT)/1000)+' s';if(Date.now()-asst.recT>60000)asstMic()},500)}catch(e){toast(e.name==='NotAllowedError'?"Mikrofonga ruxsat berilmadi":e.message||"Mikrofon ishlamadi")}return}
+  clearInterval(recTimer);asst.rec=false;const wav=recStop();if(!wav){toast("Ovoz juda qisqa");render(true);return}asstRun('',wav)};
+window.asstCopy=i=>{const t=(asst.msgs[i]||{}).a||'';(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast("Nusxa olindi")).catch(()=>{const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');toast("Nusxa olindi")}catch(e){}ta.remove()})};
+window.asstRetry=i=>{const m=asst.msgs[i];if(!m)return;asst.msgs.splice(i,1);asstRun(m.q)};
+window.asstClear=()=>{asst.msgs=[];asstSave();render(true)};
+const ASQ=()=>{const fin=canFin();return[
+  ["Xo'jalik tahlili",[fin?"Shu oydagi foyda va xarajatlarni tahlil qilib ber":"Bugun qaysi ishlarni qilishim kerak?","Qaysi ko'lda muammo bor? Nimaga e'tibor berishim kerak?",fin?"Qaysi xarajatlarni kamaytirsa bo'ladi?":"Yem zaxirasi qachongacha yetadi?","Ertangi kun uchun ish rejasi tuzib ber"]],
+  ["Maslahat",["Hozirgi suv haroratida qancha yem berish kerak?","Qishlashga ko'llarni qanday tayyorlash kerak?","Zamor xavfini qanday kamaytirsam bo'ladi?","Bahorda qaysi baliqdan qancha tashlagan ma'qul?"]],
+  ["Umumiy",[fin?"Qarzdor mijozga muloyim eslatma xat yozib ber":"Ishdan javob so'rab ariza yozib ber","1 gektar ko'lga qancha ohak kerak? Hisoblab ber","Baliq sotish uchun e'lon matni yozib ber","Rus tilidagi matnni o'zbekchaga tarjima qilib ber"]]]};
+V.assist=()=>{const noKey=!AIC.key?`<div class="card hint">${tag('ai')}<div><b>AI hali ulanmagan</b><div class="s">Bepul Gemini kalitini Sozlamalarga kiriting — 2 daqiqalik ish.</div><button class="btn sm" style="margin-top:10px" onclick="go('settings')">Ulash</button></div></div>`:'';
+  const msgs=asst.msgs.map((x,i)=>`<div class="bq">${x.voice?ic('mic',14)+' ':''}${x.img?`<span class="aimg">${ic('camera',14)} ${x.img}</span> `:''}${esc(x.q||(x.voice?"Ovozli savol…":''))}</div>`+
+    (x.a?`<div class="ba ai-out${x.err?' err':''}">${x.err?`<div class="warn r" style="margin:0">${ic('alert',19)}<span>${esc(x.a)}</span></div><button class="btn sm ghost" style="margin-top:8px" onclick="asstRetry(${i})">Qayta urinish</button>`:md(x.a)+`<div class="bact"><button onclick="asstCopy(${i})">${ic('copy',15)} <span>Nusxa</span></button></div>`}</div>`:(asst.busy&&i===asst.msgs.length-1?aiWait("AI o'ylamoqda…"):''))).join('');
+  const intro=`<div class="card asthero"><div class="ah">${ic('ai',26)}</div><div><b>Assalomu alaykum! Men AI yordamchiman.</b><div class="s">${canFin()?"Xo'jaligingizning barcha ma'lumotlarini bilaman: ko'llar, baliqlar, yem, pul va nasiyalar.":"Xo'jaligingiz ma'lumotlarini bilaman: ko'llar, baliqlar, yem va ishlar."}</div><div class="s">Maslahat, tahlil, hisob-kitob, xat yozish — istalgan savolni bering. Yozing, gapiring yoki rasm yuboring.</div></div></div>`+
+    ASQ().map(([g,qs])=>`<div class="asg"><h5>${esc(g)}</h5><div class="chips">${qs.map(q=>`<button class="chip" onclick='asstAsk(${js(q)})'>${esc(q)}</button>`).join('')}</div></div>`).join('');
+  const bar=asst.rec?`<div class="askbar rec"><div class="recbox"><i class="rdot"></i><span>Gapiring… <b id="asrt">0 s</b></span><i id="lvl"></i></div><button class="btn stop" onclick="asstMic()" aria-label="To'xtatish">${ic('check',22,2.6)}</button></div>`:
+    `${asst.imgs.length?`<div class="photos sm">${asst.imgs.map((b,i)=>`<div class="ph"><img src="data:image/jpeg;base64,${b}" alt="Rasm ${i+1}"><button onclick="asstRmImg(${i})" aria-label="O'chirish">${ic('x',14,3)}</button></div>`).join('')}</div>`:''}
+    <div class="askbar"><label class="btn ghost att" aria-label="Rasm">${ic('camera',20)}<input type="file" accept="image/*" multiple onchange="asstImg(this)" hidden></label><textarea id="asq" rows="1" placeholder="Savolingizni yozing…" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();asstSend()}" oninput="this.style.height='auto';this.style.height=Math.min(140,this.scrollHeight)+'px'"></textarea><button class="btn ghost mic2" onclick="asstMic()" ${asst.busy?'disabled':''} aria-label="Mikrofon">${ic('mic',20)}</button><button class="btn" onclick="asstSend()" ${asst.busy?'disabled':''} aria-label="Yuborish">${ic('chev',22,2.6)}</button></div>`;
+  return["AI yordamchi",noKey+`<div class="chat">${asst.msgs.length?msgs:intro}</div>${bar}
+    ${asst.msgs.length&&!asst.busy?`<div class="acts" style="justify-content:center;margin-top:12px"><button class="btn ghost sm" onclick="asstClear()">${ic('trash',15)} Suhbatni tozalash</button></div>`:''}
+    <p class="muted" style="text-align:center;font-size:12px">AI xato qilishi mumkin. Muhim qarorlarni tekshirib qabul qiling.</p>`]};
+
 /* ================= HISOBOTLAR VA EKSPORT ================= */
 const RCSS=`body{font-family:Arial,Helvetica,sans-serif;color:#111;margin:28px;font-size:12px}h1{font-size:20px;margin:0 0 4px}h2{font-size:14px;margin:18px 0 6px;border-bottom:2px solid #0b3c49;padding-bottom:3px;color:#0b3c49}.sub{color:#555;margin-bottom:14px}table{width:100%;border-collapse:collapse;margin:6px 0}th,td{border:1px solid #bbb;padding:5px 7px;text-align:left}th{background:#eef4f5}td.n,th.n{text-align:right}.tot td{font-weight:bold;background:#f6f6f6}.big{font-size:18px;font-weight:bold}.sig{margin-top:40px;display:flex;justify-content:space-between}.sig div{width:45%;border-top:1px solid #333;padding-top:4px;font-size:11px}.foot{margin-top:24px;color:#777;font-size:10px}`;
 const T=s=>tr(s);
@@ -1886,14 +1986,14 @@ function render(keep){dirty();if(locked){showLock('unlock');return}if(!ME&&cur()
   app.className='';void app.offsetWidth;app.className=keep?(s.v==='home'||s.v==='welcome'?'':'sw'):(s.v==='home'?'hm':s.v==='welcome'?'wl':dir);
   if(keep)scrollTo(0,y);
   placeInd(old);animateIn(app);
-  $('#fab').style.display=['form','settings','welcome','ai','sick','reports','trash'].includes(s.v)?'none':'grid';
+  $('#fab').style.display=['form','settings','welcome','ai','assist','sick','reports','trash'].includes(s.v)?'none':'grid';
   if(TG){try{stack.length>1?TG.BackButton.show():TG.BackButton.hide();TG.setHeaderColor(s.v==='home'||s.v==='welcome'?SKINS[SKIN].h[0]:SKINS[SKIN].bg[isDark()?1:0])}catch(e){}}}
 
 /* ================= TEZ QO'SHISH ================= */
-const QA=[['@ai','mic',"AI: ovoz / matn",'ai'],['feeding','feed',"Yem berildi",'feed'],['water','water',"Suv",'water'],['check','check',"Tekshiruv",'check'],['deaths','dead',"O'lgan baliq",'sick'],
+const QA=[['@assist','ai',"AI yordamchi",'ai'],['@ai','mic',"AI: ovoz / matn",'ai'],['feeding','feed',"Yem berildi",'feed'],['water','water',"Suv",'water'],['check','check',"Tekshiruv",'check'],['deaths','dead',"O'lgan baliq",'sick'],
  ['sales','sales',"Sotuv",'sales'],['pays','cashin',"To'lov",'clients'],['expenses','expenses',"Xarajat",'expenses'],['wages','staff',"Avans / oylik",'staff'],
  ['feedbuy','feed',"Yem xaridi",'feed'],['stocking','stock',"Baliq tashlash",'fish'],['tasks','tasks',"Vazifa",'tasks'],['@sick','camera',"Kasallik (AI)",'sick']];
-function buildQA(){$('#qa').innerHTML=QA.filter(([c])=>canFin()||!['sales','pays','expenses','wages','feedbuy','@rcpt'].includes(c)).map(([c,i,t,col])=>`<button onclick="sheet(0);${c==='@sick'?"go('sick')":c==='@ai'?"go('ai')":`go('form','${c}')`}"><span class="tag" style="--c:${COL[col]};width:44px;height:44px;border-radius:14px">${ic(i,21)}</span>${esc(t)}</button>`).join('');const h3=$('#sheet h3');h3.textContent=tr("Tez qo'shish");trTree($('#qa'));$('#fab').setAttribute('aria-label',tr("Tez qo'shish"))}
+function buildQA(){$('#qa').innerHTML=QA.filter(([c])=>canFin()||!['sales','pays','expenses','wages','feedbuy','@rcpt'].includes(c)).map(([c,i,t,col])=>`<button onclick="sheet(0);${c==='@sick'?"go('sick')":c==='@ai'?"go('ai')":c==='@assist'?"go('assist')":`go('form','${c}')`}"><span class="tag" style="--c:${COL[col]};width:44px;height:44px;border-radius:14px">${ic(i,21)}</span>${esc(t)}</button>`).join('');const h3=$('#sheet h3');h3.textContent=tr("Tez qo'shish");trTree($('#qa'));$('#fab').setAttribute('aria-label',tr("Tez qo'shish"))}
 buildQA();
 window.sheet=o=>{$('#sheet').classList.toggle('open',!!o);if(o)haptic()};
 $('#fab').onclick=()=>sheet(1);$('#sheet').onclick=e=>{if(e.target.id==='sheet')sheet(0)};
@@ -1908,7 +2008,7 @@ addEventListener('error',e=>{console.error(e.error||e.message)});
 addEventListener('keydown',e=>{if(!$('#lock').hidden&&/^[0-9]$/.test(e.key)){pinKey(e.key);return}if(!$('#lock').hidden&&e.key==='Backspace'){pinKey('⌫');return}if(e.key==='Escape'){if($('#sheet').classList.contains('open'))sheet(0);else back()}});
 if(TG){TG.ready();TG.expand();TG.BackButton.onClick(back);applyMode(MODE);try{TG.onEvent&&TG.onEvent('themeChanged',()=>{applyMode(MODE);render(true)});TG.enableClosingConfirmation&&TG.disableVerticalSwipes&&TG.disableVerticalSwipes()}catch(e){}}
 document.documentElement.lang=LANG==='ru'?'ru':'uz';
-Promise.all([load(),loadAI(),loadMe(),loadPin(),loadSyncCfg()]).then(async()=>{if(purgeTrash())persist();const jc=joinFromHash();if(jc&&!SYNC.url){try{await connectFarm(jc.url,jc.key);toast("Umumiy bazaga ulandi")}catch(e){toast(e.message)}}if(locked)showLock('unlock');loadWeather();if(SYNC.url)syncNow();buildQA();document.documentElement.lang=LANG==='ru'?'ru':'uz';dir='fw';render()}).catch(e=>{console.error(e);db=db||blank();render()});
+Promise.all([load(),loadAI(),loadMe(),loadPin(),loadSyncCfg()]).then(async()=>{if(SYNC.url&&(BLANK||(!Object.keys(SNAP).length&&!LAST)))resetFromServer();if(purgeTrash())persist();const jc=joinFromHash();if(jc&&!SYNC.url){try{await connectFarm(jc.url,jc.key);toast("Umumiy bazaga ulandi")}catch(e){toast(e.message)}}if(locked)showLock('unlock');loadWeather();if(SYNC.url)syncNow();buildQA();document.documentElement.lang=LANG==='ru'?'ru':'uz';dir='fw';render()}).catch(e=>{console.error(e);db=db||blank();render()});
 
 }
 </script>
